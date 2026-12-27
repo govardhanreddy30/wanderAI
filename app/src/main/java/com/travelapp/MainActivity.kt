@@ -2458,23 +2458,39 @@ class MainActivity : AppCompatActivity() {
     }
 
     private fun fetchLiveWeather(destination: String, onWeatherFetched: (String) -> Unit) {
-        val apiKey = "bc8f49df117d5f1c0230084c87f7e6cd"
-        val url = "https://api.openweathermap.org/data/2.5/weather?q=${destination}&units=metric&appid=$apiKey"
-        
         Thread {
             try {
-                val request = Request.Builder().url(url).build()
-                val response = okHttpClient.newCall(request).execute()
+                // Free, keyless Open-Meteo Geocoding + Forecast API
+                val geoUrl = "https://geocoding-api.open-meteo.com/v1/search?name=${java.net.URLEncoder.encode(destination, "UTF-8")}&count=1"
+                val geoResp = okHttpClient.newCall(Request.Builder().url(geoUrl).build()).execute()
+                val geoBody = geoResp.body?.string()
+                var lat = 12.9716
+                var lon = 77.5946
+                if (geoResp.isSuccessful && !geoBody.isNullOrEmpty()) {
+                    val results = JSONObject(geoBody).optJSONArray("results")
+                    if (results != null && results.length() > 0) {
+                        lat = results.getJSONObject(0).optDouble("latitude", lat)
+                        lon = results.getJSONObject(0).optDouble("longitude", lon)
+                    }
+                }
+
+                val weatherUrl = "https://api.open-meteo.com/v1/forecast?latitude=$lat&longitude=$lon&current=temperature_2m,weather_code"
+                val response = okHttpClient.newCall(Request.Builder().url(weatherUrl).build()).execute()
                 val body = response.body?.string()
                 if (response.isSuccessful && !body.isNullOrEmpty()) {
-                    val json = JSONObject(body)
-                    val main = json.optJSONObject("main")
-                    val temp = main?.optDouble("temp", 0.0) ?: 0.0
-                    val weatherArr = json.optJSONArray("weather")
-                    val desc = if (weatherArr != null && weatherArr.length() > 0) {
-                        weatherArr.getJSONObject(0).optString("description", "Clear")
-                    } else "Clear"
-                    val weatherStr = String.format(Locale.US, "🌤️ Live Weather: %.1f°C, %s", temp, desc.replaceFirstChar { it.titlecase(Locale.US) })
+                    val current = JSONObject(body).optJSONObject("current")
+                    val temp = current?.optDouble("temperature_2m", 25.0) ?: 25.0
+                    val code = current?.optInt("weather_code", 0) ?: 0
+                    val desc = when {
+                        code == 0 -> "Clear"
+                        code in 1..3 -> "Partly Cloudy"
+                        code in 45..48 -> "Foggy"
+                        code in 51..67 -> "Rainy"
+                        code in 71..77 -> "Snowy"
+                        code >= 80 -> "Showers"
+                        else -> "Pleasant"
+                    }
+                    val weatherStr = String.format(Locale.US, "🌤️ Live Weather: %.1f°C, %s", temp, desc)
                     Handler(Looper.getMainLooper()).post { onWeatherFetched(weatherStr) }
                 } else {
                     Handler(Looper.getMainLooper()).post { onWeatherFetched("🌤️ Weather: Pleasant & Sunny") }
@@ -2798,7 +2814,7 @@ class MainActivity : AppCompatActivity() {
 
     private fun fetchParallelFlights(origin: String, destination: String, onResults: (JSONArray) -> Unit) {
         val url = "https://api.parallel.ai/v1/flights/search"
-        val apiKey = "prl_k1_1_0KCpGbNEpSoc1i3tPqprWPhVkcKvVGX70UdgOIGktggUynTf0buTqy3EU0BH"
+        val apiKey = "" // Keyless mode: uses built-in local flight estimates unless a key is configured
         val payload = JSONObject().apply {
             put("origin", origin)
             put("destination", destination)
@@ -2845,7 +2861,7 @@ class MainActivity : AppCompatActivity() {
 
     private fun fetchParallelHotels(destination: String, onResults: (JSONArray) -> Unit) {
         val url = "https://api.parallel.ai/v1/hotels/search"
-        val apiKey = "prl_k1_1_0KCpGbNEpSoc1i3tPqprWPhVkcKvVGX70UdgOIGktggUynTf0buTqy3EU0BH"
+        val apiKey = "" // Keyless mode: uses built-in local hotel estimates unless a key is configured
         val payload = JSONObject().apply {
             put("destination", destination)
             put("checkInDate", travelDateStr)
