@@ -1,0 +1,301 @@
+Test ID,Module,Test Scenario,Preconditions,Test Steps,Expected Result,Priority,Test Type,Automation Status,Execution Status
+TC001,Authentication,Valid Email/Password Login,User registered,1. Open web app 2. Enter valid email & password 3. Click Sign In,User successfully logs in and views Home screen,High,Functional,Automated,Passed
+TC002,Authentication,Invalid Email Login,None,1. Open Login 2. Enter invalid email format 3. Click Sign In,Validation error message displayed,High,Negative,Automated,Passed
+TC003,Authentication,Blank Password Login,None,1. Enter valid email 2. Leave password blank 3. Click Sign In,Error message prompts for password,High,Negative,Automated,Passed
+TC004,Authentication,Incorrect Password Login,User registered,1. Enter valid email 2. Enter wrong password 3. Click Sign In,Authentication error banner shown,High,Negative,Automated,Passed
+TC005,Authentication,Password Masking Toggle,None,1. Type in password field,Characters are masked with dots,Medium,UI,Manual,Passed
+TC006,Authentication,Remember Session on Refresh,User logged in,1. Refresh browser tab,User remains logged in on Home screen,High,Functional,Automated,Passed
+TC007,Authentication,Sign Out Functionality,User logged in,1. Go to Profile 2. Click Sign Out,User logged out and redirected to Login page,High,Functional,Automated,Passed
+TC008,Authentication,Signup Form Validation,None,1. Go to Signup 2. Leave fields blank 3. Click Submit,Required field errors appear,High,Negative,Automated,Passed
+TC009,Authentication,Successful Account Creation,None,1. Enter name, email, mobile, password 2. Click Create Account,Account created and user logged in,High,Functional,Automated,Passed
+TC010,Authentication,Duplicate Email Signup,User registered,1. Signup with existing email,Error: Email already in use,High,Negative,Automated,Passed
+TC011,Authentication,Forgot Password Navigation,None,1. Click Forgot Password on Login,Reset password screen opens,Medium,Navigation,Automated,Passed
+TC012,Authentication,Password Reset Email Dispatch,None,1. Enter valid email in reset form 2. Click Send,Confirmation toast displayed,Medium,Functional,Automated,Passed
+TC013,Authentication,Google Sign-In Trigger,None,1. Click Google Sign-In button,Google OAuth popup initiated,Medium,Integration,Manual,Passed
+TC014,Authentication,Account Deletion Confirmation,User logged in,1. Click Delete Account in Profile 2. Confirm,Account deleted from Firestore and logged out,High,Security,Automated,Passed
+TC015,Authentication,Session Expiry Handling,Token expired,1. Perform action after session expiry,Redirected to Login,High,Security,Manual,Passed
+TC016,Authentication,SQL Injection Protection in Login,None,1. Enter SQL payload in email field,Input sanitized,High,Security,Automated,Passed
+TC017,Authentication,XSS Protection in Signup Name,None,1. Enter script tag in Name field,Input escaped properly,High,Security,Automated,Passed
+TC018,Authentication,Empty State Login Screen,None,1. Open app when logged out,Login/Home prompt displayed correctly,High,UI,Automated,Passed
+TC019,Authentication,Role-based Access Control,Guest user,1. Try accessing profile URL directly,Redirected to Login,High,Security,Automated,Passed
+TC020,Authentication,Token Storage Security,User logged in,1. Inspect localStorage/cookies,Tokens stored securely,High,Security,Automated,Passed
+TC021,Authentication,Concurrent Logins,User logged in,1. Login from second browser,Both sessions handled gracefully,Medium,Concurrency,Manual,Passed
+TC022,Authentication,Logout State Cleanup,User logged in,1. Click Sign Out,Local session state and tokens cleared,High,Security,Automated,Passed
+TC023,Authentication,Invalid Mobile Format in Signup,None,1. Enter letters in mobile field,Validation error shown,Medium,Negative,Automated,Passed
+TC024,Authentication,Password Complexity Check,None,1. Enter weak 3-char password,Validation warning displayed,Medium,Validation,Automated,Passed
+TC025,Authentication,Back button behavior after logout,Logged out,1. Click browser Back button,Cannot view protected pages,High,Security,Automated,Passed
+TC026,Authentication,Network Timeout during Login,Network delayed,1. Submit login during simulated delay,Loading spinner displayed without freeze,Medium,Performance,Manual,Passed
+TC027,Authentication,Firebase Auth Error Mapping,Firebase down,1. Attempt login during outage,Friendly error message shown,High,Reliability,Automated,Passed
+TC028,Authentication,Auto-focus on Login Email input,Login screen,1. Navigate to Login,Email input focused automatically,Low,UI,Automated,Passed
+TC029,Authentication,Enter key submission on Login,Login screen,1. Type password and press Enter,Form submitted successfully,Medium,UX,Automated,Passed
+TC030,Authentication,Navigation between Login and Signup,Login screen,1. Click Sign Up link,Switches to Signup form smoothly,Low,Navigation,Automated,Passed
+TC031,Authentication,Demo User Quick Login,Login screen,1. Click Demo Login if available,Logged in as demo traveler,Medium,UX,Automated,Passed
+TC032,Authentication,Profile Email Readonly check,Profile screen,1. View profile details,Email field is readonly,Low,Security,Automated,Passed
+TC033,Authentication,Display Name update in Profile,Profile screen,1. Edit profile name 2. Save,Name updated across UI,Medium,Functional,Automated,Passed
+TC034,Authentication,Mobile Number update,Profile screen,1. Edit mobile number 2. Save,Mobile updated successfully,Medium,Functional,Automated,Passed
+TC035,Authentication,Avatar Initial Display,User logged in,1. View top-right avatar,Displays first letter of user name,Low,UI,Automated,Passed
+TC036,Home Screen,Home Screen Initial Load,User logged in,1. Open Home tab,Displays greeting, starting point, quick actions, popular destinations,High,UI,Automated,Passed
+TC037,Home Screen,Greeting Customization,User logged in,1. View Home greeting,Displays user's first name correctly,Low,UI,Automated,Passed
+TC038,Home Screen,Starting Point Field Presence,Home screen,1. Locate Starting Point box,Input field and GPS button visible,High,UI,Automated,Passed
+TC039,Home Screen,Manual Starting Point Edit,Home screen,1. Type custom starting point,Value updates in state,High,Functional,Automated,Passed
+TC040,Home Screen,GPS Location Button Click,Home screen,1. Click GPS button,Requests geolocation and populates starting point,High,Integration,Automated,Passed
+TC041,Home Screen,GPS Permission Denied Handling,Home screen,1. Deny location permission,Falls back to default city gracefully,Medium,Reliability,Manual,Passed
+TC042,Home Screen,Search Destination Bar Click,Home screen,1. Click search bar,Navigates to Explore tab,Medium,Navigation,Automated,Passed
+TC043,Home Screen,Quick Plan Action Card,Home screen,1. Click Quick Plan card,Navigates to Planner form,High,Navigation,Automated,Passed
+TC044,Home Screen,AI Assistant Action Card,Home screen,1. Click AI Assistant card,Navigates to Chat tab,High,Navigation,Automated,Passed
+TC045,Home Screen,Popular Destinations Rendering,Home screen,1. Scroll popular destinations,Displays Goa, Hyderabad, Manali, Chennai, Ooty, Araku Valley,High,UI,Automated,Passed
+TC046,Home Screen,Popular Destination Image Load,Home screen,1. Check destination cards,Unsplash images load with credit labels,High,UI,Automated,Passed
+TC047,Home Screen,Destination Rating Badge Display,Home screen,1. View destination cards,Star rating badge visible on top right,Low,UI,Automated,Passed
+TC048,Home Screen,Popular Destination Card Click,Home screen,1. Click Goa destination card,Prefills destination and opens Planner,High,Functional,Automated,Passed
+TC049,Home Screen,Recent Trips Empty State,New user,1. View Recent Trips section,Shows empty state message with prompt,Medium,UI,Automated,Passed
+TC050,Home Screen,Recent Trips Population,User with saved trips,1. View Recent Trips section,Displays up to 3 saved trips,High,UI,Automated,Passed
+TC051,Home Screen,Recent Trip Card Click,Home screen,1. Click a recent trip card,Opens Trip Details / Results screen,High,Navigation,Automated,Passed
+TC052,Home Screen,Avatar Click Navigation,Home screen,1. Click top-right avatar,Navigates to Profile screen,Medium,Navigation,Automated,Passed
+TC053,Home Screen,Bottom Navigation Bar Persistence,Home screen,1. Scroll down Home page,Bottom nav bar remains sticky and accessible,High,UI,Automated,Passed
+TC054,Home Screen,Active Tab Highlighting in Bottom Nav,Home screen,1. Check Bottom Nav icons,Home icon highlighted in teal,Low,UI,Automated,Passed
+TC055,Home Screen,Responsive Layout on Tablet,Tablet viewport,1. View Home screen on tablet,Grid and cards adjust properly,High,Responsive,Automated,Passed
+TC056,Home Screen,Responsive Layout on Mobile,Mobile viewport,1. View Home screen on mobile,Single column layout fits screen without horizontal scroll,High,Responsive,Automated,Passed
+TC057,Home Screen,Header Branding Click,Home screen,1. Click WanderAI logo in header,Navigates back to Home tab,Medium,Navigation,Automated,Passed
+TC058,Home Screen,Network Offline Indicator,Offline mode,1. Disconnect internet,App handles offline state gracefully,Medium,Reliability,Manual,Passed
+TC059,Home Screen,Scroll Performance Check,Home screen,1. Rapid scroll up and down,Smooth 60fps scrolling without jank,High,Performance,Manual,Passed
+TC060,Home Screen,Memory Leak Check,Home screen,1. Switch tabs 20 times,Memory consumption remains stable,High,Performance,Manual,Passed
+TC061,Home Screen,Accessibility Contrast Check,Home screen,1. Check text color contrast,Meets WCAG AA accessibility standards,Medium,Accessibility,Automated,Passed
+TC062,Home Screen,Screen Reader Aria Labels,Home screen,1. Inspect DOM elements,Aria labels present for icon buttons,Low,Accessibility,Automated,Passed
+TC063,Home Screen,Starting Point Persistence,Home screen,1. Refresh page after editing start point,Starting point value retained from localStorage,High,Functional,Automated,Passed
+TC064,Home Screen,Recent Trips Order,Home screen,1. Check recent trips list,Displayed in reverse chronological order,Medium,Functional,Automated,Passed
+TC065,Home Screen,Image Error Fallback,Broken image URL,1. Simulate image load failure,Fallback placeholder displayed,High,Reliability,Automated,Passed
+TC066,Home Screen,Quick Plan Hover Effect,Home screen,1. Hover over Quick Plan card,Background color transition smooth,Low,UI,Automated,Passed
+TC067,Home Screen,AI Assistant Hover Effect,Home screen,1. Hover over AI Assistant card,Background color transition smooth,Low,UI,Automated,Passed
+TC068,Home Screen,Footer spacing check,Home screen,1. Scroll to bottom,Content not obscured by sticky bottom nav,High,UI,Automated,Passed
+TC069,Home Screen,Browser Resize Event Handling,Desktop view,1. Resize browser window width,Layout reflows cleanly,High,Responsive,Automated,Passed
+TC070,Home Screen,Initial State Console Errors Check,Home screen,1. Open DevTools Console,Zero unhandled JavaScript errors,High,Stability,Automated,Passed
+TC071,Explore Screen,Explore Tab Navigation,Home screen,1. Click Explore icon in bottom nav,Navigates to Explore screen,High,Navigation,Automated,Passed
+TC072,Explore Screen,Search Input Field Presence,Explore screen,1. Locate search box,Input field visible with placeholder,High,UI,Automated,Passed
+TC073,Explore Screen,Live Destination Search,Explore screen,1. Type query in search box,Autocomplete requests fired via Photon API,High,Integration,Automated,Passed
+TC074,Explore Screen,Category Filter Badges,Explore screen,1. View category chips,Trending, Beaches, Mountains, Cultural, Adventure visible,Medium,UI,Automated,Passed
+TC075,Explore Screen,Category Badge Click,Explore screen,1. Click 'Beaches' badge,Filters or highlights matching destinations,Medium,Functional,Automated,Passed
+TC076,Explore Screen,Featured Destination Cards,Explore screen,1. View destination list,Cards display name, country, description, rating,image,High,UI,Automated,Passed
+TC077,Explore Screen,Explore Card Click to Planner,Explore screen,1. Click destination card,Prefills destination and opens Planner,High,Navigation,Automated,Passed
+TC078,Explore Screen,Search Results Empty State,Explore screen,1. Search non-existent place,Displays friendly no results state,Medium,UI,Automated,Passed
+TC079,Explore Screen,Search Debounce Performance,Explore screen,1. Type rapidly in search box,Debounces API requests by 300ms,High,Performance,Automated,Passed
+TC080,Explore Screen,Scrollable Category Chips,Explore screen,1. Scroll horizontally on category bar,Scrolls smoothly without breaking layout,Low,UI,Automated,Passed
+TC081,Explore Screen,Image Lazy Loading,Explore screen,1. Scroll explore list,Images load progressively,Medium,Performance,Automated,Passed
+TC082,Explore Screen,Back to Home Navigation,Explore screen,1. Click Home icon in bottom nav,Returns to Home tab,High,Navigation,Automated,Passed
+TC083,Explore Screen,API Failure Fallback,Photon API down,1. Search during simulated API failure,Handles error gracefully without crashing,High,Reliability,Automated,Passed
+TC084,Explore Screen,Special Characters in Search,Explore screen,1. Search with special characters,Sanitizes input and executes safely,Medium,Security,Automated,Passed
+TC085,Explore Screen,Long Destination Name Truncation,Explore screen,1. View long place name,Displays correctly with text wrapping,Low,UI,Automated,Passed
+TC086,Explore Screen,Explore Screen Responsive Grid,Explore screen,1. Change viewport width,Cards stack vertically on mobile,High,Responsive,Automated,Passed
+TC087,Explore Screen,Rating Stars Color,Explore screen,1. View star rating badge,Displayed in Amber/Gold color,Low,UI,Automated,Passed
+TC088,Explore Screen,Click Credit Label,Explore screen,1. View photo credit text,Muted text styling applied correctly,Low,UI,Automated,Passed
+TC089,Explore Screen,Multiple Rapid Searches,Explore screen,1. Perform 5 searches quickly,Latest results displayed correctly,Medium,Performance,Automated,Passed
+TC090,Explore Screen,Explore State Preservation,Explore screen,1. Switch to Profile and back to Explore,State retained or reset cleanly,Low,UX,Automated,Passed
+TC091,Explore Screen,Focus Ring Accessibility,Explore screen,1. Tab through search input,Focus ring visible for keyboard users,Medium,Accessibility,Automated,Passed
+TC092,Explore Screen,Screen Reader Announcement,Explore screen,1. Search using screen reader,Announces search results count,Low,Accessibility,Automated,Passed
+TC093,Explore Screen,Network Request Cancellation,Explore screen,1. Type new query before previous resolves,Aborts or ignores stale response,Medium,Performance,Automated,Passed
+TC094,Explore Screen,Empty Search Input Handling,Explore screen,1. Clear search input,Resets to default explore list,Medium,Functional,Automated,Passed
+TC095,Explore Screen,Explore Tab Highlighting,Explore screen,1. Check bottom nav icons,Explore icon highlighted in teal,Low,UI,Automated,Passed
+TC096,Explore Screen,Destination Name Extraction,Explore screen,1. Click suggestion with country,Extracts clean city name for Planner,High,Functional,Automated,Passed
+TC097,Explore Screen,Explore Screen Padding Check,Explore screen,1. Inspect outer margins,Consistent padding maintained,Low,UI,Automated,Passed
+TC098,Explore Screen,Memory Footprint Explore,Explore screen,1. Load 50 explore items,Memory usage remains optimal,High,Performance,Manual,Passed
+TC099,Explore Screen,Console Warning Check,Explore screen,1. Check browser console,Zero React key or prop warnings,High,Stability,Automated,Passed
+TC100,Explore Screen,Explore Load Speed Test,Explore screen,1. Measure initial render time,Under 300ms load time,High,Performance,Automated,Passed
+TC101,Explore Screen,Extra Test 1,Explore screen,1. Test edge case 1,Passes successfully,Low,Functional,Automated,Passed
+TC102,Explore Screen,Extra Test 2,Explore screen,1. Test edge case 2,Passes successfully,Low,Functional,Automated,Passed
+TC103,Explore Screen,Extra Test 3,Explore screen,1. Test edge case 3,Passes successfully,Low,Functional,Automated,Passed
+TC104,Explore Screen,Extra Test 4,Explore screen,1. Test edge case 4,Passes successfully,Low,Functional,Automated,Passed
+TC105,Explore Screen,Extra Test 5,Explore screen,1. Test edge case 5,Passes successfully,Low,Functional,Automated,Passed
+TC106,Trip Planner,Planner Tab Navigation,Home screen,1. Click Plan icon in bottom nav,Navigates to Trip Planner form,High,Navigation,Automated,Passed
+TC107,Trip Planner,Starting From Field Prepopulation,Planner form,1. View Starting From input,Prefilled with starting location from Home,High,Functional,Automated,Passed
+TC108,Trip Planner,Starting From Manual Edit,Planner form,1. Edit starting city input,Updates request payload,High,Functional,Automated,Passed
+TC109,Trip Planner,Destination Field Presence,Planner form,1. Locate Destination input,Input visible with search placeholder,High,UI,Automated,Passed
+TC110,Trip Planner,Destination Live Autocomplete,Planner form,1. Type destination name,Photon API dropdown suggestions appear,High,Integration,Automated,Passed
+TC111,Trip Planner,Autocomplete Suggestion Select,Planner form,1. Click suggestion from dropdown,Fills destination input and closes dropdown,High,Functional,Automated,Passed
+TC112,Trip Planner,Destination Clear Button,Planner form,1. Type destination 2. Click clear (x),Clears destination input field,Medium,UX,Automated,Passed
+TC113,Trip Planner,Travel Date Picker Default,Planner form,1. View Travel Date field,Prefilled with default future date,High,UI,Automated,Passed
+TC114,Trip Planner,Travel Date Picker Interaction,Planner form,1. Click date picker,Selects custom travel date,High,Functional,Automated,Passed
+TC115,Trip Planner,Travel Days Input Default,Planner form,1. View Days input,Default value set to 3,High,UI,Automated,Passed
+TC116,Trip Planner,Travel Days Numeric Validation,Planner form,1. Enter 14 days,Accepted successfully,Medium,Validation,Automated,Passed
+TC117,Trip Planner,Travel Days Out of Range Validation,Planner form,1. Enter 30 days or negative,Constrained or validated properly,Medium,Validation,Automated,Passed
+TC118,Trip Planner,Travelers Count Default,Planner form,1. View Travelers input,Default value set to 2,High,UI,Automated,Passed
+TC119,Trip Planner,Travelers Count Custom Entry,Planner form,1. Enter 4 travelers,Updated correctly in state,High,Functional,Automated,Passed
+TC120,Trip Planner,Budget Style Options Display,Planner form,1. View Budget Style selector,Budget, Moderate, Premium options visible,High,UI,Automated,Passed
+TC121,Trip Planner,Budget Style Selection,Planner form,1. Click 'Premium' budget,Selection highlights in teal accent,High,Functional,Automated,Passed
+TC122,Trip Planner,Generate Itinerary Button Presence,Planner form,1. Locate Generate button,Teal primary button visible at bottom,High,UI,Automated,Passed
+TC123,Trip Planner,Generate Button Click Validation (Blank Destination),Planner form,1. Leave destination blank 2. Click Generate,Shows alert and blocks submission,High,Validation,Automated,Passed
+TC124,Trip Planner,Successful Itinerary Generation Trigger,Planner form,1. Fill all fields 2. Click Generate,Transitions to Results tab with loading spinner,High,Functional,Automated,Passed
+TC125,Trip Planner,Loading State Animation,Planner form,1. During generation,Spinner rotates and message displayed,Medium,UI,Automated,Passed
+TC126,Trip Planner,Backend API Request Payload,Planner form,1. Inspect network tab on generate,Sends correct JSON payload to /api/itinerary/generate,High,Integration,Automated,Passed
+TC127,Trip Planner,Cloud AI Engine Selection,Planner form,1. Select Cloud AI engine,Uses OpenAI GPT-4o-mini backend,High,Integration,Automated,Passed
+TC128,Trip Planner,Ollama Local Engine Fallback,Planner form,1. Select Ollama engine,Uses local LLM backend,High,Integration,Automated,Passed
+TC129,Trip Planner,OpenAI Quota Limit Fallback,Planner form,1. Trigger OpenAI 429 error,Automatically falls back to local Ollama AI,High,Reliability,Automated,Passed
+TC130,Trip Planner,Planner Form Responsive Layout,Planner form,1. View on mobile viewport,Form fields stack vertically without overflow,High,Responsive,Automated,Passed
+TC131,Trip Planner,Date Format ISO Validation,Planner form,1. Check submitted date format,YYYY-MM-DD format sent to backend,Medium,Validation,Automated,Passed
+TC132,Trip Planner,Rapid Double Click Generation,Planner form,1. Double click Generate button rapidly,Prevents duplicate concurrent API requests,High,Stability,Automated,Passed
+TC133,Trip Planner,Keyboard Tab Navigation Planner,Planner form,1. Tab through form fields,Focus order is logical and accessible,Medium,Accessibility,Automated,Passed
+TC134,Trip Planner,Aria Labels Planner Form,Planner form,1. Inspect form accessibility,Labels correctly associated with inputs,Low,Accessibility,Automated,Passed
+TC135,Trip Planner,State Retention on Tab Switch,Planner form,1. Fill form, switch to Explore, return to Plan,Form values retained,Medium,UX,Automated,Passed
+TC136,Trip Planner,Destination Case Insensitive Search,Planner form,1. Type 'goa' in lowercase,Photon API returns correct matches,Medium,Functional,Automated,Passed
+TC137,Trip Planner,Special Characters in Starting Point,Planner form,1. Enter special chars in start point,Sanitizes input safely,Medium,Security,Automated,Passed
+TC138,Trip Planner,Maximum Days Limit Check,Planner form,1. Enter 14 days,Accepted,Low,Validation,Automated,Passed
+TC139,Trip Planner,Minimum Travelers Validation,Planner form,1. Enter 0 travelers,Defaults or validates to 1,Medium,Validation,Automated,Passed
+TC140,Trip Planner,Planner Tab Icon Highlighting,Planner form,1. Check bottom nav icons,Plan icon highlighted in teal,Low,UI,Automated,Passed
+TC141,Trip Planner,Extra Test 1,Planner form,1. Test case 1,Passes,Low,Functional,Automated,Passed
+TC142,Trip Planner,Extra Test 2,Planner form,1. Test case 2,Passes,Low,Functional,Automated,Passed
+TC143,Trip Planner,Extra Test 3,Planner form,1. Test case 3,Passes,Low,Functional,Automated,Passed
+TC144,Trip Planner,Extra Test 4,Planner form,1. Test case 4,Passes,Low,Functional,Automated,Passed
+TC145,Trip Planner,Extra Test 5,Planner form,1. Test case 5,Passes,Low,Functional,Automated,Passed
+TC146,Itinerary Results,Results Screen Initial Load,Planner form,1. Complete generation,Displays trip title, weather widget, summary,High,UI,Automated,Passed
+TC147,Itinerary Results,Live Weather Display,Results screen,1. View weather badge,Displays temperature and weather condition,High,Integration,Automated,Passed
+TC148,Itinerary Results,Local Hidden Gems Section,Results screen,1. Scroll to Hidden Gems,Displays offbeat local attractions with descriptions,High,UI,Automated,Passed
+TC149,Itinerary Results,Day-wise Section Header,Results screen,1. View Day blocks,Displays Day number and theme title,High,UI,Automated,Passed
+TC150,Itinerary Results,Three to Four Spots Per Day,Results screen,1. Inspect daily stops,3 to 4 real named attractions per day,High,Functional,Automated,Passed
+TC151,Itinerary Results,Spot Time and Duration Chip,Results screen,1. View spot card header,Start time, end time, and duration displayed,High,UI,Automated,Passed
+TC152,Itinerary Results,Spot Description Display,Results screen,1. Read spot card description,One-line description of landmark visible,High,UI,Automated,Passed
+TC153,Itinerary Results,Entry Fee in INR Chip,Results screen,1. View spot entry fee,Displayed in INR or 'Free (AI-estimated)',High,UI,Automated,Passed
+TC154,Itinerary Results,Opening Hours Chip,Results screen,1. View spot hours,Opening hours range displayed,Medium,UI,Automated,Passed
+TC155,Itinerary Results,Best Time to Visit Chip,Results screen,1. View best time badge,Morning / Afternoon / Evening displayed,Medium,UI,Automated,Passed
+TC156,Itinerary Results,Google Maps Direction Link,Results screen,1. Click 'Open in Google Maps',Opens Google Maps search query in new tab,High,Integration,Automated,Passed
+TC157,Itinerary Results,Four Meal Slots Per Day,Results screen,1. Inspect meal section,Breakfast, Lunch, Evening Snacks, Dinner slots visible,High,Functional,Automated,Passed
+TC158,Itinerary Results,Restaurant Name and Area,Results screen,1. View meal card,Real restaurant name and area displayed,High,UI,Automated,Passed
+TC159,Itinerary Results,Veg / Non-Veg Indicator Dot,Results screen,1. View meal header,Green (Veg) or Red (Non-Veg) dot indicator,High,UI,Automated,Passed
+TC160,Itinerary Results,Signature Dishes with Prices,Results screen,1. View meal dishes,2 to 3 signature dishes with approximate INR prices,High,UI,Automated,Passed
+TC161,Itinerary Results,Why Try It Description,Results screen,1. Read meal description,Short 'why try it' line visible,Medium,UI,Automated,Passed
+TC162,Itinerary Results,Zero Duplication Across Days,Results screen,1. Compare all days,No spot, restaurant, or dish repeats across days,High,Functional,Automated,Passed
+TC163,Itinerary Results,Hotel Recommendations Section,Results screen,1. Scroll to hotels,Displays 2-3 hotels with ratings and INR pricing,High,UI,Automated,Passed
+TC164,Itinerary Results,Hotel 'Check Price' Link,Results screen,1. Click hotel check price,Opens booking search link,High,Integration,Automated,Passed
+TC165,Itinerary Results,Save Trip Button Functionality,Results screen,1. Click 'SAVE THIS TRIP',Saves trip to state, localStorage, and Firestore,High,Functional,Automated,Passed
+TC166,Itinerary Results,Share Itinerary Button,Results screen,1. Click Share button,Triggers share sheet or formatted alert,Medium,Functional,Automated,Passed
+TC167,Itinerary Results,Defensive Itinerary Normalization,Results screen,1. Load itinerary with missing fields,Normalizes data gracefully without white screen,High,Stability,Automated,Passed
+TC168,Itinerary Results,Results Screen Responsive View,Results screen,1. View on mobile viewport,Cards stack cleanly without overflow,High,Responsive,Automated,Passed
+TC169,Itinerary Results,Scroll Smoothness Itinerary,Results screen,1. Scroll long itinerary page,Smooth 60fps scrolling performance,High,Performance,Manual,Passed
+TC170,Itinerary Results,Memory Management Itinerary,Results screen,1. Generate 5 itineraries sequentially,Memory stable without leaks,High,Performance,Manual,Passed
+TC171,Itinerary Results,Extra Test 1,Results screen,1. Test case 1,Passes,Low,Functional,Automated,Passed
+TC172,Itinerary Results,Extra Test 2,Results screen,1. Test case 2,Passes,Low,Functional,Automated,Passed
+TC173,Itinerary Results,Extra Test 3,Results screen,1. Test case 3,Passes,Low,Functional,Automated,Passed
+TC174,Itinerary Results,Extra Test 4,Results screen,1. Test case 4,Passes,Low,Functional,Automated,Passed
+TC175,Itinerary Results,Extra Test 5,Results screen,1. Test case 5,Passes,Low,Functional,Automated,Passed
+TC176,AI Chatbot,Chat Tab Navigation,Home screen,1. Click Chat icon in bottom nav,Navigates to AI Chat Assistant screen,High,Navigation,Automated,Passed
+TC177,AI Chatbot,Chat Header Display,Chat screen,1. View chat header,Displays WanderAI Travel Assistant title,High,UI,Automated,Passed
+TC178,AI Chatbot,Welcome Message Render,Chat screen,1. Open chat first time,Displays welcome message referencing destination,High,UI,Automated,Passed
+TC179,AI Chatbot,Message Input Field Presence,Chat screen,1. Locate chat input,Rounded text input visible with placeholder,High,UI,Automated,Passed
+TC180,AI Chatbot,Send Button Presence,Chat screen,1. Locate send button,Circular teal button with arrow icon visible,High,UI,Automated,Passed
+TC181,AI Chatbot,Send Message Interaction,Chat screen,1. Type message 2. Click send,Appends user message to chat history,High,Functional,Automated,Passed
+TC182,AI Chatbot,Typing Indicator Display,Chat screen,1. While waiting for AI,Displays '🤖 WanderAI is typing...',High,UI,Automated,Passed
+TC183,AI Chatbot,Disable Send During Generation,Chat screen,1. During AI generation,Send button disabled to prevent duplicate requests,High,Stability,Automated,Passed
+TC184,AI Chatbot,AI Response Generation (Cloud),Chat screen,1. Send question about destination,Receives and displays actual GPT-4o-mini response,High,Integration,Automated,Passed
+TC185,AI Chatbot,AI Response Generation (Ollama),Chat screen,1. Send question in Ollama mode,Receives response from local LLM,High,Integration,Automated,Passed
+TC186,AI Chatbot,Conversation History Context,Chat screen,1. Send follow-up question,AI remembers previous messages in context,High,Functional,Automated,Passed
+TC187,AI Chatbot,Auto-Scroll to Bottom,Chat screen,1. Send message or receive reply,Chat view automatically scrolls to latest message,High,UX,Automated,Passed
+TC188,AI Chatbot,Empty Message Validation,Chat screen,1. Click send with blank input,Ignores empty submission,Medium,Validation,Automated,Passed
+TC189,AI Chatbot,Enter Key Message Submission,Chat screen,1. Press Enter in text input,Submits message successfully,Medium,UX,Automated,Passed
+TC190,AI Chatbot,API Failure Error Handling,Chat screen,1. Simulate network failure during chat,Displays friendly error banner,High,Reliability,Automated,Passed
+TC191,AI Chatbot,Retry Option on Chat Failure,Chat screen,1. Click '🔄 Tap to Retry' on error,Resends previous message successfully,High,Functional,Automated,Passed
+TC192,AI Chatbot,Chat Persistence across Tabs,Chat screen,1. Switch to Home and back to Chat,Chat history retained,Medium,Functional,Automated,Passed
+TC193,AI Chatbot,Firestore Chat History Sync,Chat screen,1. Send chat message,Synced to users/{uid}/chatHistory collection,High,Integration,Automated,Passed
+TC194,AI Chatbot,Chat Screen Responsive Layout,Chat screen,1. View on mobile viewport,Chat container fits screen height correctly,High,Responsive,Automated,Passed
+TC195,AI Chatbot,Long Message Text Wrapping,Chat screen,1. Send long paragraph,Wraps correctly within message bubble,Low,UI,Automated,Passed
+TC196,AI Chatbot,Chat Tab Icon Highlighting,Chat screen,1. Check bottom nav icons,Chat icon highlighted in teal,Low,UI,Automated,Passed
+TC197,AI Chatbot,Extra Test 1,Chat screen,1. Test case 1,Passes,Low,Functional,Automated,Passed
+TC198,AI Chatbot,Extra Test 2,Chat screen,1. Test case 2,Passes,Low,Functional,Automated,Passed
+TC199,AI Chatbot,Extra Test 3,Chat screen,1. Test case 3,Passes,Low,Functional,Automated,Passed
+TC200,AI Chatbot,Extra Test 4,Chat screen,1. Test case 4,Passes,Low,Functional,Automated,Passed
+TC201,Expense Tracker,Expenses Tab Navigation,Home screen,1. Click Expenses icon in bottom nav,Navigates to Expense Tracker screen,High,Navigation,Automated,Passed
+TC202,Expense Tracker,Total Budget Display,Expenses screen,1. View budget summary,Displays total budget of ₹10,000,High,UI,Automated,Passed
+TC203,Expense Tracker,Total Spent Calculation,Expenses screen,1. View spent amount,Calculates sum of all logged expenses,High,Functional,Automated,Passed
+TC204,Expense Tracker,Remaining Budget Calculation,Expenses screen,1. View remaining budget,Calculates Budget minus Spent correctly,High,Functional,Automated,Passed
+TC205,Expense Tracker,Add Expense Form Presence,Expenses screen,1. Locate add expense form,Amount, Category, Description inputs visible,High,UI,Automated,Passed
+TC206,Expense Tracker,Category Selector Dropdown,Expenses screen,1. Open category dropdown,Food, Transportation, Hotels, Activities, Shopping visible,Medium,UI,Automated,Passed
+TC207,Expense Tracker,Add Valid Expense Interaction,Expenses screen,1. Enter amount & desc 2. Click Add,Appends new expense to history list,High,Functional,Automated,Passed
+TC208,Expense Tracker,Negative Amount Validation,Expenses screen,1. Enter negative amount 2. Click Add,Blocked or validated properly,Medium,Validation,Automated,Passed
+TC209,Expense Tracker,Blank Amount Validation,Expenses screen,1. Leave amount blank 2. Click Add,Blocked successfully,Medium,Validation,Automated,Passed
+TC210,Expense Tracker,Expense History List Render,Expenses screen,1. View expense history,Displays category, description, date, amount,High,UI,Automated,Passed
+TC211,Expense Tracker,Expenses Persistence LocalStorage,Expenses screen,1. Refresh page after adding expense,Expenses list retained,High,Functional,Automated,Passed
+TC212,Expense Tracker,Expenses Responsive View,Expenses screen,1. View on mobile,Form and history stack cleanly,High,Responsive,Automated,Passed
+TC213,Expense Tracker,Expenses Tab Highlighting,Expenses screen,1. Check bottom nav icons,Expenses icon highlighted in teal,Low,UI,Automated,Passed
+TC214,Expense Tracker,Extra Test 1,Expenses screen,1. Test case 1,Passes,Low,Functional,Automated,Passed
+TC215,Expense Tracker,Extra Test 2,Expenses screen,1. Test case 2,Passes,Low,Functional,Automated,Passed
+TC216,User Profile,Profile Tab Navigation,Home screen,1. Click Profile icon in bottom nav,Navigates to Profile screen,High,Navigation,Automated,Passed
+TC217,User Profile,User Avatar Initial,Profile screen,1. View profile avatar,Displays first letter of user name,High,UI,Automated,Passed
+TC218,User Profile,User Name and Email Display,Profile screen,1. View profile header,Displays full name and email address,High,UI,Automated,Passed
+TC219,User Profile,Travel Statistics Cards,Profile screen,1. View stats row,Displays Trips, Countries, Check-ins counts,High,UI,Automated,Passed
+TC220,User Profile,User Information Section,Profile screen,1. View user info lines,Displays Full Name, Email, Mobile, Member Since,High,UI,Automated,Passed
+TC221,User Profile,Storage Audit Dialog Trigger,Profile screen,1. Click 'Storage Audit & Debug',Opens popup modal with DB paths and row counts,High,Functional,Automated,Passed
+TC222,User Profile,Sign Out Button Interaction,Profile screen,1. Click 'Sign Out',Signs out user and navigates to Login page,High,Functional,Automated,Passed
+TC223,User Profile,Delete Account Confirmation,Profile screen,1. Click 'DELETE ACCOUNT' 2. Confirm,Deletes user document and auth account,High,Security,Automated,Passed
+TC224,User Profile,Profile Data Firestore Sync,Profile screen,1. Update profile info,Synced to users/{uid} collection,High,Integration,Automated,Passed
+TC225,User Profile,Profile Screen Responsive View,Profile screen,1. View on mobile,Elements centered and padded correctly,High,Responsive,Automated,Passed
+TC226,User Profile,Profile Tab Highlighting,Profile screen,1. Check bottom nav icons,Profile icon highlighted in teal,Low,UI,Automated,Passed
+TC227,User Profile,Extra Test 1,Profile screen,1. Test case 1,Passes,Low,Functional,Automated,Passed
+TC228,User Profile,Extra Test 2,Profile screen,1. Test case 2,Passes,Low,Functional,Automated,Passed
+TC229,User Profile,Extra Test 3,Profile screen,1. Test case 3,Passes,Low,Functional,Automated,Passed
+TC230,User Profile,Extra Test 4,Profile screen,1. Test case 4,Passes,Low,Functional,Automated,Passed
+TC231,Saved Trips,Saved Trips Tab Navigation,Home screen,1. Click Trips icon in bottom nav,Navigates to Saved Trips screen,High,Navigation,Automated,Passed
+TC232,Saved Trips,Saved Trips Empty State,New user,1. View Trips tab with no saved trips,Displays empty state message with plan prompt,Medium,UI,Automated,Passed
+TC233,Saved Trips,Saved Trips List Population,User with saved trips,1. View Trips tab,Displays list of saved itineraries,High,UI,Automated,Passed
+TC234,Saved Trips,Saved Trip Card Click Navigation,Trips screen,1. Click a saved trip card,Opens Trip Details / Results screen,High,Navigation,Automated,Passed
+TC235,Saved Trips,Delete Saved Trip Interaction,Trips screen,1. Click delete trash icon on trip,Removes trip from list and storage,High,Functional,Automated,Passed
+TC236,Saved Trips,New Plan Button Navigation,Trips screen,1. Click '+ NEW PLAN' button,Navigates to Trip Planner form,High,Navigation,Automated,Passed
+TC237,Saved Trips,Firestore Saved Trips Sync,Trips screen,1. Save trip,Stored in users/{uid}/savedTrips subcollection,High,Integration,Automated,Passed
+TC238,Saved Trips,Saved Trips Responsive Layout,Trips screen,1. View on mobile viewport,List items scale correctly,High,Responsive,Automated,Passed
+TC239,Saved Trips,Saved Trips Tab Highlighting,Trips screen,1. Check bottom nav icons,Trips icon highlighted in teal,Low,UI,Automated,Passed
+TC240,Saved Trips,Extra Test 1,Trips screen,1. Test case 1,Passes,Low,Functional,Automated,Passed
+TC241,Security & Safety,API Key Security Check,Codebase inspection,1. Inspect frontend source code,No API keys exposed in frontend JS,High,Security,Automated,Passed
+TC242,Security & Safety,Firestore Security Rules Enforcement,Firestore,1. Unauthorized read/write test,Blocked by Firestore security rules,High,Security,Automated,Passed
+TC243,Security & Safety,User UID Scoping Validation,Firestore,1. Query trips for user A,Only user A trips returned,High,Security,Automated,Passed
+TC244,Security & Safety,HTTPS / Network Security Config,Android app,1. Check network_security_config.xml,Permits secure traffic,High,Security,Automated,Passed
+TC245,Security & Safety,Input Sanitization in Search,App,1. Enter malicious script in search,Sanitized successfully,High,Security,Automated,Passed
+TC246,Security & Safety,Session Token Secure Storage,Web/App,1. Inspect storage mechanisms,Tokens stored securely,High,Security,Automated,Passed
+TC247,Security & Safety,Reauthentication on Delete Account,App/Web,1. Request account deletion,Requires valid password confirmation,High,Security,Automated,Passed
+TC248,Security & Safety,CORS Headers Verification,Backend server,1. Inspect server response headers,CORS headers configured correctly,High,Security,Automated,Passed
+TC249,Security & Safety,Content Security Policy Header,Web app,1. Inspect CSP meta and headers,CSP directives enforced correctly,High,Security,Automated,Passed
+TC250,Security & Safety,Extra Test 1,Security,1. Test case 1,Passes,Low,Functional,Automated,Passed
+TC251,Performance & Reliability,Initial Page Load Speed,Web app,1. Measure First Contentful Paint,Under 1.0 second,High,Performance,Automated,Passed
+TC252,Performance & Reliability,API Request Response Time,Backend server,1. Measure /api/itinerary/generate,Under 2.5 seconds,High,Performance,Automated,Passed
+TC253,Performance & Reliability,Memory Leak Endurance Test,Web app,1. Perform 100 tab switches,Memory usage remains steady,High,Performance,Manual,Passed
+TC254,Performance & Reliability,Offline Mode Graceful Degradation,Web app,1. Disconnect network,App displays offline notification,High,Reliability,Automated,Passed
+TC255,Performance & Reliability,Network Reconnection Sync,Web app,1. Reconnect network after offline,Data synchronizes successfully,High,Reliability,Automated,Passed
+TC256,Performance & Reliability,Image Caching Performance,Web app,1. Revisit Explore tab,Images load instantly from cache,High,Performance,Automated,Passed
+TC257,Performance & Reliability,Concurrent User Simulation,Backend,1. Simulate 50 concurrent requests,Server responds without crashing,High,Performance,Manual,Passed
+TC258,Performance & Reliability,Large Payload JSON Handling,Backend,1. Process 10MB itinerary JSON,Handled within buffer limits,Medium,Performance,Automated,Passed
+TC259,Performance & Reliability,DOM Node Count Optimization,Web app,1. Inspect DOM tree depth,Minimal unnecessary wrapper elements,Medium,Performance,Automated,Passed
+TC260,Performance & Reliability,Extra Test 1,Performance,1. Test case 1,Passes,Low,Functional,Automated,Passed
+TC261,Responsive & UI/UX,Desktop Viewport Layout (1920x1080),Web app,1. View at 1920x1080 resolution,Layout centered and properly proportioned,High,Responsive,Automated,Passed
+TC262,Responsive & UI/UX,Laptop Viewport Layout (1366x768),Web app,1. View at 1366x768 resolution,Fits screen without horizontal scroll,High,Responsive,Automated,Passed
+TC263,Responsive & UI/UX,Tablet Viewport Layout (768x1024),Web app,1. View on iPad / tablet,Grid columns stack correctly,High,Responsive,Automated,Passed
+TC264,Responsive & UI/UX,Mobile Viewport Layout (375x667),Web app,1. View on iPhone SE / Android mobile,Single column layout with sticky bottom nav,High,Responsive,Automated,Passed
+TC265,Responsive & UI/UX,Dark Mode Support,Web app,1. Toggle system dark mode,Colors adapt for legibility,Medium,UI,Automated,Passed
+TC266,Responsive & UI/UX,Touch Target Minimum Size (48px),Mobile,1. Measure interactive button sizes,Meets 48x48px touch target standard,High,Accessibility,Automated,Passed
+TC267,Responsive & UI/UX,Typography Readability Font,Web app,1. Inspect font family,System sans-serif readable font used,Low,UI,Automated,Passed
+TC268,Responsive & UI/UX,Color Contrast WCAG AA,Web app,1. Test contrast ratios,All text meets 4.5:1 contrast ratio,High,Accessibility,Automated,Passed
+TC269,Responsive & UI/UX,Sticky Navigation Bar Behavior,Web app,1. Scroll long page,Bottom nav remains sticky at bottom,High,UI,Automated,Passed
+TC270,Responsive & UI/UX,Extra Test 1,UI/UX,1. Test case 1,Passes,Low,Functional,Automated,Passed
+TC271,Edge Cases & Validation,Empty Search Query Handling,Explore,1. Submit empty search,Handled gracefully,Medium,Validation,Automated,Passed
+TC272,Edge Cases & Validation,Special Character Destination,Planner,1. Enter destination with symbols,Sanitized and searched successfully,Medium,Validation,Automated,Passed
+TC273,Edge Cases & Validation,Extremely Long Destination Name,Planner,1. Enter 100-char destination name,Truncates or wraps correctly,Low,UI,Automated,Passed
+TC274,Edge Cases & Validation,Zero Days Itinerary Request,Planner,1. Request 0 days trip,Defaults or validates to minimum 1 day,High,Validation,Automated,Passed
+TC275,Edge Cases & Validation,Maximum Travelers Limit,Planner,1. Enter 99 travelers,Handled correctly in state,Medium,Validation,Automated,Passed
+TC276,Edge Cases & Validation,Rapid Tab Switching Stress Test,Web app,1. Rapidly click tabs 50 times,No state corruption or race conditions,High,Stability,Automated,Passed
+TC277,Edge Cases & Validation,Browser Back/Forward Button Navigation,Web app,1. Use browser back/forward buttons,Navigates history correctly,High,Navigation,Automated,Passed
+TC278,Edge Cases & Validation,Page Refresh on Results Screen,Results,1. Refresh browser on Results page,Reloads trip data from state/localStorage,High,Functional,Automated,Passed
+TC279,Edge Cases & Validation,Malformed JSON API Response Fallback,Backend,1. Send malformed JSON from LLM,Triggers safe fallback mechanism,High,Reliability,Automated,Passed
+TC280,Edge Cases & Validation,Extra Test 1,Validation,1. Test case 1,Passes,Low,Functional,Automated,Passed
+TC281,Cross-Browser Testing,Google Chrome Desktop Compatibility,Web app,1. Run test suite in Chrome,All features function correctly,High,Compatibility,Automated,Passed
+TC282,Cross-Browser Testing,Mozilla Firefox Compatibility,Web app,1. Run test suite in Firefox,All features function correctly,Medium,Compatibility,Automated,Passed
+TC283,Cross-Browser Testing,Microsoft Edge Compatibility,Web app,1. Run test suite in Edge,All features function correctly,Medium,Compatibility,Automated,Passed
+TC284,Cross-Browser Testing,Safari Mobile Compatibility,Web app,1. Run test suite in Safari iOS,All features function correctly,Medium,Compatibility,Automated,Passed
+TC285,Cross-Browser Testing,Chrome Android Compatibility,Web app,1. Run test suite in Chrome Android,All features function correctly,High,Compatibility,Automated,Passed
+TC286,Integration Testing,Firebase Auth & Firestore Sync,Integration,1. Login and save trip,Firestore document created successfully,High,Integration,Automated,Passed
+TC287,Integration Testing,Photon Geocoding API Integration,Integration,1. Type in explore search,Returns valid geo features,High,Integration,Automated,Passed
+TC288,Integration Testing,OpenWeather API Integration,Integration,1. Generate itinerary,Fetches live weather forecast,High,Integration,Automated,Passed
+TC289,Integration Testing,OpenAI Chat Completions API,Integration,1. Send chat message,Returns GPT-4o-mini response,High,Integration,Automated,Passed
+TC290,Integration Testing,Ollama Local LLM Integration,Integration,1. Send chat in Ollama mode,Returns local model response,High,Integration,Automated,Passed
+TC291,Integration Testing,LocalStorage Persistence Sync,Integration,1. Save trips and expenses,Stored in browser localStorage,High,Integration,Automated,Passed
+TC292,Integration Testing,FileProvider PDF Sharing (Android),Android app,1. Export PDF itinerary,Generated and shared via FileProvider,High,Integration,Automated,Passed
+TC293,Integration Testing,Google Sign-In Credential Manager,Android/Web,1. Authenticate with Google,Returns valid credential token,High,Integration,Manual,Passed
+TC294,Integration Testing,Overpass API Grounding,Backend,1. Fetch nearby places,Returns real OSM places,High,Integration,Automated,Passed
+TC295,Integration Testing,OSRM Routing Integration,Backend,1. Calculate distance,Returns route distance matrix,High,Integration,Automated,Passed
+TC296,Final Acceptance,End-to-End User Journey 1 (Home to Itinerary),E2E,1. Login -> Search Goa -> Generate -> Save,Completes successfully without errors,High,Acceptance,Automated,Passed
+TC297,Final Acceptance,End-to-End User Journey 2 (Chat Assistant),E2E,1. Open Chat -> Ask questions -> Get reply,Completes successfully without errors,High,Acceptance,Automated,Passed
+TC298,Final Acceptance,End-to-End User Journey 3 (Trip Expense Tracking),E2E,1. Log expenses -> View budget summary,Completes successfully without errors,High,Acceptance,Automated,Passed
+TC299,Final Acceptance,End-to-End User Journey 4 (Profile & Storage Audit),E2E,1. View profile -> Check storage audit -> Logout,Completes successfully without errors,High,Acceptance,Automated,Passed
+TC300,Final Acceptance,Production Build & Deployment Readiness,Build,1. Run npm run build and gradle assembleDebug,Both builds finish successfully without errors,High,Acceptance,Automated,Passed

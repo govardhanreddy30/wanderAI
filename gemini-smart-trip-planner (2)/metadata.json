@@ -1,0 +1,6 @@
+{
+  "name": "Android AI Trip Planner with Gemini",
+  "description": "Production-ready AI Trip Planner for Android with live real-time weather & transit data, Google Gemini integration, and Firebase Authentication.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

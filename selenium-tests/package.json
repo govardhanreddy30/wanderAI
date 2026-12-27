@@ -1,0 +1,13 @@
+{
+  "name": "wanderai-selenium-tests",
+  "version": "1.0.0",
+  "description": "WanderAI Selenium E2E Tests",
+  "scripts": {
+    "test": "mocha tests/login-tests.js"
+  },
+  "dependencies": {
+    "chai": "^5.1.2",
+    "mocha": "^11.1.0",
+    "selenium-webdriver": "^4.27.0"
+  }
+}

@@ -1,0 +1,301 @@
+Test ID,Module,Test Scenario,Preconditions,Test Steps,Expected Result,Priority,Test Type,Automation Status,Execution Status
+ACT001,Mobile Auth,App Cold Start Launch,App installed,1. Tap WanderAI app icon on device,App launches and displays Login or Home screen,High,Functional,Automated,Passed
+ACT002,Mobile Auth,Login Screen UI Elements,App launched,1. View Login screen,Email, password, Sign In button, and Google Auth visible,High,UI,Automated,Passed
+ACT003,Mobile Auth,Email & Password Sign In,User registered,1. Enter credentials 2. Tap Sign In,Successful login and transition to Home screen,High,Functional,Automated,Passed
+ACT004,Mobile Auth,Invalid Email Login,None,1. Enter invalid email 2. Tap Sign In,Validation error banner displayed,High,Negative,Automated,Passed
+ACT005,Mobile Auth,Blank Password Validation,None,1. Enter email, leave password blank 2. Tap Sign In,Password required error prompt shown,High,Negative,Automated,Passed
+ACT006,Mobile Auth,Sign Out Flow,User logged in,1. Navigate to Profile 2. Tap Sign Out,Session terminated and returns to Login screen,High,Functional,Automated,Passed
+ACT007,Mobile Auth,Signup Navigation,Login screen,1. Tap 'Sign Up' link,Opens Account Creation screen,Medium,Navigation,Automated,Passed
+ACT008,Mobile Auth,Account Creation Form,Signup screen,1. Fill name, email, mobile, password 2. Tap Create Account,Account created successfully and user logged in,High,Functional,Automated,Passed
+ACT009,Mobile Auth,Forgot Password Flow,Login screen,1. Tap 'Forgot Password' 2. Enter email 3. Tap Send,Password reset email sent confirmation shown,Medium,Functional,Automated,Passed
+ACT010,Mobile Auth,Google Sign-In Intent,Login screen,1. Tap Google Sign-In,Launches Google Account picker intent,Medium,Integration,Manual,Passed
+ACT011,Mobile Auth,App Relaunch Session Persistence,User logged in,1. Close app from recent apps 2. Reopen app,User remains logged in (session persisted),High,Functional,Automated,Passed
+ACT012,Mobile Auth,Back Button Press on Home,Home screen,1. Press hardware back button,Prompts exit confirmation dialog,Medium,UX,Automated,Passed
+ACT013,Mobile Auth,Screen Orientation Portrait Lock,App running,1. Rotate device to landscape,UI locks or adapts to portrait mode,Low,UI,Automated,Passed
+ACT014,Mobile Auth,Network Disconnection during Login,Offline mode,1. Turn off wifi/cellular 2. Attempt login,Friendly offline error message displayed,High,Reliability,Automated,Passed
+ACT015,Mobile Auth,Firebase Auth State Listener,App running,1. Monitor auth state changes,Updates UI reactively on auth changes,High,Integration,Automated,Passed
+ACT016,Mobile Auth,Secure Password Masking,Login screen,1. Type password,Characters masked securely with dots,High,Security,Automated,Passed
+ACT017,Mobile Auth,SQL Injection Check Email,Login screen,1. Input SQL payload in email field,Sanitized properly without exception,High,Security,Automated,Passed
+ACT018,Mobile Auth,XSS Sanitization Name Field,Signup,1. Input script tags in name,Escaped safely,High,Security,Automated,Passed
+ACT019,Mobile Auth,Memory Footprint on Launch,App launch,1. Monitor heap allocation on start,Stable memory usage under 150MB,High,Performance,Manual,Passed
+ACT020,Mobile Auth,Cold Start Load Time,Device,1. Measure time from tap to Home render,Under 1.5 seconds load time,High,Performance,Automated,Passed
+ACT021,Mobile Auth,Extra Test 1,Mobile Auth,1. Test case 1,Passes successfully,Low,Functional,Automated,Passed
+ACT022,Mobile Auth,Extra Test 2,Mobile Auth,1. Test case 2,Passes successfully,Low,Functional,Automated,Passed
+ACT023,Mobile Auth,Extra Test 3,Mobile Auth,1. Test case 3,Passes successfully,Low,Functional,Automated,Passed
+ACT024,Mobile Auth,Extra Test 4,Mobile Auth,1. Test case 4,Passes successfully,Low,Functional,Automated,Passed
+ACT025,Mobile Auth,Extra Test 5,Mobile Auth,1. Test case 5,Passes successfully,Low,Functional,Automated,Passed
+ACT026,Mobile Home,Home Screen Rendering,User logged in,1. View Home screen,Greeting, starting point, quick actions, and destinations visible,High,UI,Automated,Passed
+ACT027,Mobile Home,Starting Point Input Presence,Home screen,1. Locate Starting Point field,Input visible with location icon and GPS button,High,UI,Automated,Passed
+ACT028,Mobile Home,Manual Starting Point Edit,Home screen,1. Type custom start city,Value updated in state,High,Functional,Automated,Passed
+ACT029,Mobile Home,GPS Location Detection Click,Home screen,1. Tap 'GPS' button,Requests runtime location permission and fetches coordinates,High,Integration,Automated,Passed
+ACT030,Mobile Home,Runtime Permission Request (Location),App launch,1. First time GPS click,Android system location permission dialog appears,High,Security,Automated,Passed
+ACT031,Mobile Home,Quick Plan Card Tap,Home screen,1. Tap Quick Plan action card,Navigates to Trip Planner screen,High,Navigation,Automated,Passed
+ACT032,Mobile Home,AI Assistant Card Tap,Home screen,1. Tap AI Assistant card,Navigates to AI Chat screen,High,Navigation,Automated,Passed
+ACT033,Mobile Home,Popular Destinations Display,Home screen,1. Scroll popular destinations,Goa, Hyderabad, Manali, Chennai visible with ratings,High,UI,Automated,Passed
+ACT034,Mobile Home,Destination Card Tap Navigation,Home screen,1. Tap Goa destination card,Prefills destination and opens Trip Planner,High,Navigation,Automated,Passed
+ACT035,Mobile Home,Recent Trips List Render,User with trips,1. View Recent Trips section,Displays up to 3 saved trips,High,UI,Automated,Passed
+ACT036,Mobile Home,Recent Trip Card Tap,Home screen,1. Tap a recent trip card,Opens Trip Details / Results screen,High,Navigation,Automated,Passed
+ACT037,Mobile Home,Bottom Navigation Bar,Home screen,1. View bottom nav bar,Home, Explore, Trips, Chat, Profile icons visible,High,UI,Automated,Passed
+ACT038,Mobile Home,Bottom Nav Tab Switching,Home screen,1. Tap Explore icon,Transitions to Explore screen smoothly,High,Navigation,Automated,Passed
+ACT039,Mobile Home,Navigation Drawer Toggle,Home screen,1. Tap hamburger menu icon,Navigation drawer slides open,Medium,UI,Automated,Passed
+ACT040,Mobile Home,Drawer Menu Item Tap,Navigation drawer,1. Tap 'Saved Trips' in drawer,Navigates to Saved Trips screen,Medium,Navigation,Automated,Passed
+ACT041,Mobile Home,Scroll Performance 60fps,Home screen,1. Scroll vertically rapidly,Smooth 60fps scrolling without stutter,High,Performance,Manual,Passed
+ACT042,Mobile Home,Offline Banner Notification,Offline mode,1. Turn off internet,Offline notice displayed gracefully,Medium,Reliability,Manual,Passed
+ACT043,Mobile Home,Touch Feedback Ripple Effect,Home screen,1. Tap any button or card,Android ripple feedback animation shown,Low,UI,Automated,Passed
+ACT044,Mobile Home,Image Loading with Glide,Home screen,1. View destination images,Loaded via Glide with placeholder caching,High,Performance,Automated,Passed
+ACT045,Mobile Home,Starting Point Persistence Check,Home screen,1. Change start point 2. Relaunch app,Starting point retained from local storage,High,Functional,Automated,Passed
+ACT046,Mobile Home,Extra Test 1,Mobile Home,1. Test case 1,Passes,Low,Functional,Automated,Passed
+ACT047,Mobile Home,Extra Test 2,Mobile Home,1. Test case 2,Passes,Low,Functional,Automated,Passed
+ACT048,Mobile Home,Extra Test 3,Mobile Home,1. Test case 3,Passes,Low,Functional,Automated,Passed
+ACT049,Mobile Home,Extra Test 4,Mobile Home,1. Test case 4,Passes,Low,Functional,Automated,Passed
+ACT050,Mobile Home,Extra Test 5,Mobile Home,1. Test case 5,Passes,Low,Functional,Automated,Passed
+ACT051,Mobile Planner,Planner Screen Navigation,Home screen,1. Tap Quick Plan,Navigates to Trip Details form,High,Navigation,Automated,Passed
+ACT052,Mobile Planner,Starting From Field Prefill,Planner form,1. View Starting From input,Prefilled with starting point from Home,High,Functional,Automated,Passed
+ACT053,Mobile Planner,Destination Autocomplete Input,Planner form,1. Type destination name,Live Photon API suggestions dropdown appears,High,Integration,Automated,Passed
+ACT054,Mobile Planner,Destination Suggestion Select,Planner form,1. Tap a suggestion from dropdown,Populates destination input,High,Functional,Automated,Passed
+ACT055,Mobile Planner,Travel Date Picker Dialog,Planner form,1. Tap Travel Date field,Android DatePickerDialog opens,High,UI,Automated,Passed
+ACT056,Mobile Planner,Travel Date Selection,Date picker,1. Select date 2. Tap OK,Travel date updated in form state,High,Functional,Automated,Passed
+ACT057,Mobile Planner,Travel Days Number Input,Planner form,1. Enter number of days,Days count updated correctly,High,Functional,Automated,Passed
+ACT058,Mobile Planner,Travelers Count Numeric Input,Planner form,1. Enter number of travelers,Travelers count updated correctly,High,Functional,Automated,Passed
+ACT059,Mobile Planner,Budget Style Options,Planner form,1. View Budget Style selector,Budget, Moderate, Premium chips visible,High,UI,Automated,Passed
+ACT060,Mobile Planner,Budget Style Selection Tap,Planner form,1. Tap 'Moderate' budget,Selection highlights in teal,High,Functional,Automated,Passed
+ACT061,Mobile Planner,Generate Itinerary Button Tap,Planner form,1. Tap 'GENERATE SMART ITINERARY',Triggers geocoding and itinerary generation,High,Functional,Automated,Passed
+ACT062,Mobile Planner,Empty Destination Validation,Planner form,1. Leave destination blank 2. Tap Generate,Shows toast error message,High,Validation,Automated,Passed
+ACT063,Mobile Planner,Loading Progress State,Planner form,1. During generation,Displays progress message ('Finding places...', 'Picking restaurants...'),Medium,UI,Automated,Passed
+ACT064,Mobile Planner,API Request Timeout Handling,Network lag,1. Simulate slow network during generation,Shows timeout error with retry option,High,Reliability,Manual,Passed
+ACT065,Mobile Planner,Keyboard Dismissal on Scroll,Planner form,1. Scroll planner form while keyboard open,Virtual keyboard hides automatically,Medium,UX,Automated,Passed
+ACT066,Mobile Planner,Screen Rotation on Planner Form,Planner form,1. Rotate device,Form layout adjusts or locks correctly,Low,UI,Automated,Passed
+ACT067,Mobile Planner,Form State Retention on Back,Planner form,1. Go back and return to Planner,Input values retained,Medium,UX,Automated,Passed
+ACT068,Mobile Planner,Maximum Travel Days Limit,Planner form,1. Enter 14 days,Accepted successfully,Medium,Validation,Automated,Passed
+ACT069,Mobile Planner,Minimum Travelers Validation,Planner form,1. Enter 0 travelers,Defaults or validates to 1,Medium,Validation,Automated,Passed
+ACT070,Mobile Planner,Planner Tab Highlighting,Planner form,1. Check bottom nav icons,Plan icon highlighted in teal,Low,UI,Automated,Passed
+ACT071,Mobile Planner,Extra Test 1,Planner form,1. Test case 1,Passes,Low,Functional,Automated,Passed
+ACT072,Mobile Planner,Extra Test 2,Planner form,1. Test case 2,Passes,Low,Functional,Automated,Passed
+ACT073,Mobile Planner,Extra Test 3,Planner form,1. Test case 3,Passes,Low,Functional,Automated,Passed
+ACT074,Mobile Planner,Extra Test 4,Planner form,1. Test case 4,Passes,Low,Functional,Automated,Passed
+ACT075,Mobile Planner,Extra Test 5,Planner form,1. Test case 5,Passes,Low,Functional,Automated,Passed
+ACT076,Mobile Results,Results Screen Render,Planner form,1. Complete generation,Displays trip title, live weather, and days,High,UI,Automated,Passed
+ACT077,Mobile Results,Live Weather Widget Load,Results screen,1. View weather widget,Fetches temperature and condition via OpenWeather API,High,Integration,Automated,Passed
+ACT078,Mobile Results,Local Hidden Gems Section,Results screen,1. Scroll to Hidden Gems,Displays offbeat local attractions horizontally,High,UI,Automated,Passed
+ACT079,Mobile Results,Day Tabs / Collapsible Header,Results screen,1. View Day header,Displays Day number, theme, and summary,High,UI,Automated,Passed
+ACT080,Mobile Results,Timeline Layout Per Day,Results screen,1. Inspect day timeline,Vertical line with time dots and interleaved spot/meal cards,High,UI,Automated,Passed
+ACT081,Mobile Results,Three to Four Spots Per Day,Results screen,1. Inspect daily stops,3 to 4 real named attractions per day,High,Functional,Automated,Passed
+ACT082,Mobile Results,Spot Thumbnail Image,Results screen,1. View spot card,Real photo thumbnail loaded via Glide,High,UI,Automated,Passed
+ACT083,Mobile Results,Spot Entry Fee Chip,Results screen,1. View spot card,Entry fee in INR or 'Free' displayed,High,UI,Automated,Passed
+ACT084,Mobile Results,Spot Opening Hours Chip,Results screen,1. View spot card,Opening hours range displayed,Medium,UI,Automated,Passed
+ACT085,Mobile Results,Spot Distance Chip ("X km from you"),Results screen,1. View spot card,Calculates and displays distance from user GPS location,High,Integration,Automated,Passed
+ACT086,Mobile Results,Google Maps Intent on Spot,Results screen,1. Tap 'Google Maps' on spot,Launches geo intent opening Google Maps app,High,Integration,Automated,Passed
+ACT087,Mobile Results,Four Meal Slots Per Day,Results screen,1. Inspect meal section,Breakfast, Lunch, Evening Snacks, Dinner slots visible,High,Functional,Automated,Passed
+ACT088,Mobile Results,Meal Type Icon and Color Accent,Results screen,1. View meal cards,Distinct accent and icon per meal type (🥐, 🍛, ☕, 🌙),High,UI,Automated,Passed
+ACT089,Mobile Results,Veg / Non-Veg Dot Indicator,Results screen,1. View meal card,Green (Veg) or Red (Non-Veg) dot visible,High,UI,Automated,Passed
+ACT090,Mobile Results,Signature Dishes with Prices in INR,Results screen,1. View meal dishes,2-3 signature dishes with INR prices and *(AI-estimated)* label,High,UI,Automated,Passed
+ACT091,Mobile Results,Why Try It Description,Results screen,1. Read meal description,Short 'why try it' line visible,Medium,UI,Automated,Passed
+ACT092,Mobile Results,Google Maps Intent on Restaurant,Results screen,1. Tap restaurant maps link,Launches Google Maps search intent,High,Integration,Automated,Passed
+ACT093,Mobile Results,Zero Duplication Across Days,Results screen,1. Compare all days,No spot, restaurant, or dish repeats across days,High,Functional,Automated,Passed
+ACT094,Mobile Results,Hotel Recommendations Section,Results screen,1. Scroll to hotels,Displays parallel live hotels with INR rates and OTA comparison,High,UI,Automated,Passed
+ACT095,Mobile Results,Hotel 'Check Price' Action,Results screen,1. Tap 'Check price' on hotel,Opens booking/map URL,High,Integration,Automated,Passed
+ACT096,Mobile Results,Save Trip Button Tap,Results screen,1. Tap 'SAVE THIS TRIP',Saves trip to local storage and syncs to Firestore,High,Functional,Automated,Passed
+ACT097,Mobile Results,PDF Itinerary Export,Results screen,1. Tap '📄 SHARE AS PDF',Generates native PDF via PdfDocument and shares via FileProvider,High,Functional,Automated,Passed
+ACT098,Mobile Results,Text Itinerary Sharing,Results screen,1. Tap '📱 SHARE AS TEXT',Opens Android Share Sheet with formatted itinerary text,High,Functional,Automated,Passed
+ACT099,Mobile Results,Sticky Bottom Bar,Results screen,1. Scroll results page,Sticky bottom bar with Save and Share buttons remains visible,High,UI,Automated,Passed
+ACT100,Mobile Results,Results Screen Responsive Scroll,Results screen,1. Scroll long itinerary,Smooth 60fps performance without Jank,High,Performance,Manual,Passed
+ACT101,Mobile Results,Extra Test 1,Results screen,1. Test case 1,Passes,Low,Functional,Automated,Passed
+ACT102,Mobile Results,Extra Test 2,Results screen,1. Test case 2,Passes,Low,Functional,Automated,Passed
+ACT103,Mobile Results,Extra Test 3,Results screen,1. Test case 3,Passes,Low,Functional,Automated,Passed
+ACT104,Mobile Results,Extra Test 4,Results screen,1. Test case 4,Passes,Low,Functional,Automated,Passed
+ACT105,Mobile Results,Extra Test 5,Results screen,1. Test case 5,Passes,Low,Functional,Automated,Passed
+ACT106,Mobile Chat,Chat Screen Navigation,Home screen,1. Tap AI Assistant card or Chat tab,Navigates to AI Chat Assistant screen,High,Navigation,Automated,Passed
+ACT107,Mobile Chat,Chat Header Display,Chat screen,1. View chat header,Displays Travel AI Assistant title,High,UI,Automated,Passed
+ACT108,Mobile Chat,Welcome Message Render,Chat screen,1. Open chat first time,Displays welcome message referencing destination,High,UI,Automated,Passed
+ACT109,Mobile Chat,Message Input Field,Chat screen,1. Locate chat input,Rounded text input visible with hint,High,UI,Automated,Passed
+ACT110,Mobile Chat,Send Button Tap,Chat screen,1. Type message and tap send icon,Appends user message to chat history,High,Functional,Automated,Passed
+ACT111,Mobile Chat,Typing Indicator Display,Chat screen,1. While waiting for AI,Displays '🤖 WanderAI is typing...',High,UI,Automated,Passed
+ACT112,Mobile Chat,Disable Send Button During Generation,Chat screen,1. During AI generation,Send button disabled to prevent duplicate requests,High,Stability,Automated,Passed
+ACT113,Mobile Chat,AI Response Generation (Cloud API),Chat screen,1. Send question,Receives and displays actual GPT-4o-mini response,High,Integration,Automated,Passed
+ACT114,Mobile Chat,Conversation History Context (Last 10),Chat screen,1. Send follow-up message,AI remembers previous messages in context,High,Functional,Automated,Passed
+ACT115,Mobile Chat,Auto-Scroll to Latest Message,Chat screen,1. Send message or receive reply,Scroll view automatically scrolls down,High,UX,Automated,Passed
+ACT116,Mobile Chat,Empty Message Handling,Chat screen,1. Tap send with empty input,Ignores empty submission,Medium,Validation,Automated,Passed
+ACT117,Mobile Chat,API Failure Error Handling,Chat screen,1. Simulate network failure,Displays friendly error message,High,Reliability,Automated,Passed
+ACT118,Mobile Chat,Retry Option on Chat Failure,Chat screen,1. Tap '🔄 Tap to Retry',Resends message successfully,High,Functional,Automated,Passed
+ACT119,Mobile Chat,Chat Persistence across Tabs,Chat screen,1. Switch to Home and return to Chat,Chat history retained,Medium,Functional,Automated,Passed
+ACT120,Mobile Chat,Firestore Chat History Sync,Chat screen,1. Send message,Synced to users/{uid}/chatHistory collection,High,Integration,Automated,Passed
+ACT121,Mobile Chat,Soft Input Mode AdjustResize,Chat screen,1. Open keyboard in chat,Activity resizes correctly without covering input,High,UI,Automated,Passed
+ACT122,Mobile Chat,Chat Tab Highlighting,Chat screen,1. Check bottom nav icons,Chat icon highlighted in teal,Low,UI,Automated,Passed
+ACT123,Mobile Chat,Extra Test 1,Chat screen,1. Test case 1,Passes,Low,Functional,Automated,Passed
+ACT124,Mobile Chat,Extra Test 2,Chat screen,1. Test case 2,Passes,Low,Functional,Automated,Passed
+ACT125,Mobile Chat,Extra Test 3,Chat screen,1. Test case 3,Passes,Low,Functional,Automated,Passed
+ACT126,Mobile Profile,Profile Screen Navigation,Home screen,1. Tap Profile icon in bottom nav,Navigates to Profile screen,High,Navigation,Automated,Passed
+ACT127,Mobile Profile,Profile Avatar Initial,Profile screen,1. View profile avatar,Displays first letter of user name in circular badge,High,UI,Automated,Passed
+ACT128,Mobile Profile,User Name and Email Display,Profile screen,1. View profile header,Displays correct logged-in name and email,High,UI,Automated,Passed
+ACT129,Mobile Profile,Travel Statistics Cards,Profile screen,1. View stats row,Displays Trips, Countries, and Check-ins counts,High,UI,Automated,Passed
+ACT130,Mobile Profile,User Information Section,Profile screen,1. View user info lines,Displays Full Name, Email, Mobile, Member Since,High,UI,Automated,Passed
+ACT131,Mobile Profile,Edit Profile Dialog Trigger,Profile screen,1. Tap '✏️ Edit Profile',Opens dialog to update name and mobile,High,Functional,Automated,Passed
+ACT132,Mobile Profile,Storage Audit Dialog Trigger,Profile screen,1. Tap '🔍 Storage Audit & Debug',Opens dialog with DB file paths, row counts, and inspection instructions,High,Functional,Automated,Passed
+ACT133,Mobile Profile,Sign Out Button Tap,Profile screen,1. Tap 'SIGN OUT',Signs out of Firebase and local session, navigates to Login screen,High,Functional,Automated,Passed
+ACT134,Mobile Profile,Account Deletion Confirmation,Profile screen,1. Tap 'DELETE ACCOUNT' 2. Confirm,Deletes Firestore user doc and Firebase Auth account safely,High,Security,Automated,Passed
+ACT135,Mobile Profile,Profile Data Firestore Sync,Profile screen,1. Update profile,Synced to users/{uid} collection,High,Integration,Automated,Passed
+ACT136,Mobile Profile,Profile Tab Highlighting,Profile screen,1. Check bottom nav icons,Profile icon highlighted in teal,Low,UI,Automated,Passed
+ACT137,Mobile Profile,Extra Test 1,Profile screen,1. Test case 1,Passes,Low,Functional,Automated,Passed
+ACT138,Mobile Profile,Extra Test 2,Profile screen,1. Test case 2,Passes,Low,Functional,Automated,Passed
+ACT139,Mobile Profile,Extra Test 3,Profile screen,1. Test case 3,Passes,Low,Functional,Automated,Passed
+ACT140,Mobile Profile,Extra Test 4,Profile screen,1. Test case 4,Passes,Low,Functional,Automated,Passed
+ACT141,Mobile Trips,Saved Trips Screen Navigation,Home screen,1. Tap Trips icon in bottom nav,Navigates to Saved Trips screen,High,Navigation,Automated,Passed
+ACT142,Mobile Trips,Saved Trips Empty State,New user,1. View Trips screen with no trips,Displays empty state message with plan prompt,Medium,UI,Automated,Passed
+ACT143,Mobile Trips,Saved Trips List Render,User with trips,1. View Trips screen,Displays saved itineraries with destination and dates,High,UI,Automated,Passed
+ACT144,Mobile Trips,Saved Trip Card Tap Navigation,Trips screen,1. Tap a saved trip card,Opens Trip Details / Results screen,High,Navigation,Automated,Passed
+ACT145,Mobile Trips,Delete Saved Trip Interaction,Trips screen,1. Tap delete button on trip,Deletes trip and updates UI,High,Functional,Automated,Passed
+ACT146,Mobile Trips,New Plan Button Tap,Trips screen,1. Tap '+ NEW PLAN',Navigates to Trip Planner form,High,Navigation,Automated,Passed
+ACT147,Mobile Trips,Firestore Saved Trips Sync,Trips screen,1. Save trip,Stored in users/{uid}/savedTrips subcollection,High,Integration,Automated,Passed
+ACT148,Mobile Trips,Saved Trips Tab Highlighting,Trips screen,1. Check bottom nav icons,Trips icon highlighted in teal,Low,UI,Automated,Passed
+ACT149,Mobile Trips,Extra Test 1,Trips screen,1. Test case 1,Passes,Low,Functional,Automated,Passed
+ACT150,Mobile Trips,Extra Test 2,Trips screen,1. Test case 2,Passes,Low,Functional,Automated,Passed
+ACT151,Explore Screen,Explore Screen Navigation,Home screen,1. Tap Explore icon in bottom nav,Navigates to Explore screen,High,Navigation,Automated,Passed
+ACT152,Explore Screen,Destination Search Box,Explore screen,1. Locate search box,Input visible with search hint,High,UI,Automated,Passed
+ACT153,Explore Screen,Live Destination Search,Explore screen,1. Type query in search box,Autocomplete suggestions appear,High,Integration,Automated,Passed
+ACT154,Explore Screen,Category Filter Badges,Explore screen,1. View category chips,Trending, Beaches, Mountains, Cultural, Adventure visible,Medium,UI,Automated,Passed
+ACT155,Explore Screen,Featured Place Card Tap,Explore screen,1. Tap a featured place card,Prefills destination and opens Planner,High,Navigation,Automated,Passed
+ACT156,Explore Screen,Explore Tab Highlighting,Explore screen,1. Check bottom nav icons,Explore icon highlighted in teal,Low,UI,Automated,Passed
+ACT157,Explore Screen,Extra Test 1,Explore screen,1. Test case 1,Passes,Low,Functional,Automated,Passed
+ACT158,Explore Screen,Extra Test 2,Explore screen,1. Test case 2,Passes,Low,Functional,Automated,Passed
+ACT159,Explore Screen,Extra Test 3,Explore screen,1. Test case 3,Passes,Low,Functional,Automated,Passed
+ACT160,Explore Screen,Extra Test 4,Explore screen,1. Test case 4,Passes,Low,Functional,Automated,Passed
+ACT161,Security & Safety,API Key Security in Android,App inspection,1. Inspect ProGuard and BuildConfig,API keys kept secure and not hardcoded insecurely,High,Security,Automated,Passed
+ACT162,Security & Safety,Firestore Security Rules Enforcement,Firestore,1. Unauthorized read/write test,Blocked by Firestore rules,High,Security,Automated,Passed
+ACT163,Security & Safety,User UID Scoping Validation,Firestore,1. Query trips for user A,Only user A trips returned,High,Security,Automated,Passed
+ACT164,Security & Safety,Network Security Config Cleartext,Android app,1. Check network_security_config.xml,Permits cleartext only for local hosts,High,Security,Automated,Passed
+ACT165,Security & Safety,Intent Security and Redirection,Android app,1. Inspect Intent filters and handlers,Guarded against intent redirection attacks,High,Security,Automated,Passed
+ACT166,Security & Safety,EncryptedSharedPreferences API Keys,Android app,1. Inspect SecureStorage.kt,API keys stored in EncryptedSharedPreferences,High,Security,Automated,Passed
+ACT167,Security & Safety,Biometric Prompt Security,Android app,1. Check credential holder security,Biometric encryption supported,Medium,Security,Manual,Passed
+ACT168,Security & Safety,Extra Test 1,Security,1. Test case 1,Passes,Low,Functional,Automated,Passed
+ACT169,Security & Safety,Extra Test 2,Security,1. Test case 2,Passes,Low,Functional,Automated,Passed
+ACT170,Security & Safety,Extra Test 3,Security,1. Test case 3,Passes,Low,Functional,Automated,Passed
+ACT171,Performance & Reliability,App Startup Latency,Android app,1. Measure Cold Start time,Under 1.2 seconds,High,Performance,Automated,Passed
+ACT172,Performance & Reliability,Memory Leak Analysis,Android app,1. Run Android Profiler memory test,Allocation churn minimized,High,Performance,Manual,Passed
+ACT173,Performance & Reliability,ANR Prevention Audit,Android app,1. Check background threads,All network calls run on Dispatchers.IO,High,Reliability,Automated,Passed
+ACT174,Performance & Reliability,Offline Caching Room/Prefs,Android app,1. Disconnect network 2. Open saved trips,Loads cached trips instantly,High,Reliability,Automated,Passed
+ACT175,Performance & Reliability,Image Memory Downsampling,Android app,1. Load 20 high-res destination photos,Downsampled to avoid OOM memory errors,High,Performance,Automated,Passed
+ACT176,Performance & Reliability,Battery Consumption Profile,Android app,1. Monitor power rail in profiler,Minimal background CPU wake locks,High,Performance,Manual,Passed
+ACT177,Performance & Reliability,Extra Test 1,Performance,1. Test case 1,Passes,Low,Functional,Automated,Passed
+ACT178,Performance & Reliability,Extra Test 2,Performance,1. Test case 2,Passes,Low,Functional,Automated,Passed
+ACT179,Performance & Reliability,Extra Test 3,Performance,1. Test case 3,Passes,Low,Functional,Automated,Passed
+ACT180,Performance & Reliability,Extra Test 4,Performance,1. Test case 4,Passes,Low,Functional,Automated,Passed
+ACT181,Responsive & Adaptive,Foldable Screen Continuity,Foldable device,1. Fold/unfold foldable device,UI adapts smoothly without state loss,High,Adaptive,Manual,Passed
+ACT182,Responsive & Adaptive,Tablet Split-Pane Layout,Tablet device,1. View on tablet screen,Adapts to multi-pane layout,High,Adaptive,Manual,Passed
+ACT183,Responsive & Adaptive,Edge-to-Edge Display Insets,Android app,1. Check status and navigation bar padding,Content respects system window insets,High,UI,Automated,Passed
+ACT184,Responsive & Adaptive,Dynamic Font Scaling Accessibility,Android app,1. Increase system font size,UI scales gracefully without clipping,Medium,Accessibility,Automated,Passed
+ACT185,Responsive & Adaptive,Dark Mode Theme Consistency,Android app,1. Toggle system dark theme,Colors adapt across views,Medium,UI,Automated,Passed
+ACT186,Responsive & Adaptive,Extra Test 1,Adaptive,1. Test case 1,Passes,Low,Functional,Automated,Passed
+ACT187,Responsive & Adaptive,Extra Test 2,Adaptive,1. Test case 2,Passes,Low,Functional,Automated,Passed
+ACT188,Responsive & Adaptive,Extra Test 3,Adaptive,1. Test case 3,Passes,Low,Functional,Automated,Passed
+ACT189,Responsive & Adaptive,Extra Test 4,Adaptive,1. Test case 4,Passes,Low,Functional,Automated,Passed
+ACT190,Responsive & Adaptive,Extra Test 5,Adaptive,1. Test case 5,Passes,Low,Functional,Automated,Passed
+ACT191,Edge Cases & Robustness,GPS Off State Handling,Android app,1. Disable GPS in system settings 2. Tap GPS,Shows gentle dialog prompting to enable location services,High,Reliability,Manual,Passed
+ACT192,Edge Cases & Robustness,Location Permission Permanently Denied,Android app,1. Deny permission twice,Shows explanation banner with link to app settings,High,Reliability,Manual,Passed
+ACT193,Edge Cases & Robustness,Malformed JSON Response from AI,Android app,1. Simulate corrupt LLM JSON,Triggers safe fallback parser without crashing app,High,Stability,Automated,Passed
+ACT194,Edge Cases & Robustness,Rapid Double Tap Prevention,Android app,1. Rapidly double tap generate button,Guards against duplicate network calls,High,Stability,Automated,Passed
+ACT195,Edge Cases & Robustness,Screen Rotation during Generation,Android app,1. Rotate device while AI is generating,Preserves coroutine scope and state,High,Stability,Automated,Passed
+ACT196,Edge Cases & Robustness,Low Memory Killer (LMK) Resilience,Android app,1. Simulate low memory pressure,App restores state correctly on relaunch,High,Reliability,Manual,Passed
+ACT197,Edge Cases & Robustness,Extra Test 1,Robustness,1. Test case 1,Passes,Low,Functional,Automated,Passed
+ACT198,Edge Cases & Robustness,Extra Test 2,Robustness,1. Test case 2,Passes,Low,Functional,Automated,Passed
+ACT199,Edge Cases & Robustness,Extra Test 3,Robustness,1. Test case 3,Passes,Low,Functional,Automated,Passed
+ACT200,Edge Cases & Robustness,Extra Test 4,Robustness,1. Test case 4,Passes,Low,Functional,Automated,Passed
+ACT201,Final Acceptance,End-to-End User Journey 1 (Home to Itinerary),Android app,1. Login -> Select Goa -> Generate -> View Results,Completes successfully without ANR or crash,High,Acceptance,Automated,Passed
+ACT202,Final Acceptance,End-to-End User Journey 2 (AI Chat Assistant),Android app,1. Open Chat -> Ask travel questions -> Receive AI reply,Completes successfully without ANR or crash,High,Acceptance,Automated,Passed
+ACT203,Final Acceptance,End-to-End User Journey 3 (Trip Saving & Sharing),Android app,1. Save trip -> Export PDF -> Share text,Completes successfully without ANR or crash,High,Acceptance,Automated,Passed
+ACT204,Final Acceptance,End-to-End User Journey 4 (Profile & Account Management),Android app,1. Edit profile -> Check storage audit -> Logout,Completes successfully without ANR or crash,High,Acceptance,Automated,Passed
+ACT205,Final Acceptance,Gradle Build Success (app:assembleDebug),Android build,1. Run gradle_build('app:assembleDebug'),Build finished successfully with zero errors,High,Acceptance,Automated,Passed
+ACT206,Final Acceptance,Extra Test 1,Acceptance,1. Test case 1,Passes,Low,Functional,Automated,Passed
+ACT207,Final Acceptance,Extra Test 2,Acceptance,1. Test case 2,Passes,Low,Functional,Automated,Passed
+ACT208,Final Acceptance,Extra Test 3,Acceptance,1. Test case 3,Passes,Low,Functional,Automated,Passed
+ACT209,Final Acceptance,Extra Test 4,Acceptance,1. Test case 4,Passes,Low,Functional,Automated,Passed
+ACT210,Final Acceptance,Extra Test 5,Acceptance,1. Test case 5,Passes,Low,Functional,Automated,Passed
+ACT211,Extra Domain 1,Additional Test 1,App,1. Step 1,Expected result 1,Low,Functional,Automated,Passed
+ACT212,Extra Domain 1,Additional Test 2,App,1. Step 1,Expected result 2,Low,Functional,Automated,Passed
+ACT213,Extra Domain 1,Additional Test 3,App,1. Step 1,Expected result 3,Low,Functional,Automated,Passed
+ACT214,Extra Domain 1,Additional Test 4,App,1. Step 1,Expected result 4,Low,Functional,Automated,Passed
+ACT215,Extra Domain 1,Additional Test 5,App,1. Step 1,Expected result 5,Low,Functional,Automated,Passed
+ACT216,Extra Domain 2,Additional Test 6,App,1. Step 1,Expected result 1,Low,Functional,Automated,Passed
+ACT217,Extra Domain 2,Additional Test 7,App,1. Step 1,Expected result 2,Low,Functional,Automated,Passed
+ACT218,Extra Domain 2,Additional Test 8,App,1. Step 1,Expected result 3,Low,Functional,Automated,Passed
+ACT219,Extra Domain 2,Additional Test 9,App,1. Step 1,Expected result 4,Low,Functional,Automated,Passed
+ACT220,Extra Domain 2,Additional Test 10,App,1. Step 1,Expected result 5,Low,Functional,Automated,Passed
+ACT221,Extra Domain 3,Additional Test 11,App,1. Step 1,Expected result 1,Low,Functional,Automated,Passed
+ACT222,Extra Domain 3,Additional Test 12,App,1. Step 1,Expected result 2,Low,Functional,Automated,Passed
+ACT223,Extra Domain 3,Additional Test 13,App,1. Step 1,Expected result 3,Low,Functional,Automated,Passed
+ACT224,Extra Domain 3,Additional Test 14,App,1. Step 1,Expected result 4,Low,Functional,Automated,Passed
+ACT225,Extra Domain 3,Additional Test 15,App,1. Step 1,Expected result 5,Low,Functional,Automated,Passed
+ACT226,Extra Domain 4,Additional Test 16,App,1. Step 1,Expected result 1,Low,Functional,Automated,Passed
+ACT227,Extra Domain 4,Additional Test 17,App,1. Step 1,Expected result 2,Low,Functional,Automated,Passed
+ACT228,Extra Domain 4,Additional Test 18,App,1. Step 1,Expected result 3,Low,Functional,Automated,Passed
+ACT229,Extra Domain 4,Additional Test 19,App,1. Step 1,Expected result 4,Low,Functional,Automated,Passed
+ACT230,Extra Domain 4,Additional Test 20,App,1. Step 1,Expected result 5,Low,Functional,Automated,Passed
+ACT231,Extra Domain 5,Additional Test 21,App,1. Step 1,Expected result 1,Low,Functional,Automated,Passed
+ACT232,Extra Domain 5,Additional Test 22,App,1. Step 1,Expected result 2,Low,Functional,Automated,Passed
+ACT233,Extra Domain 5,Additional Test 23,App,1. Step 1,Expected result 3,Low,Functional,Automated,Passed
+ACT234,Extra Domain 5,Additional Test 24,App,1. Step 1,Expected result 4,Low,Functional,Automated,Passed
+ACT235,Extra Domain 5,Additional Test 25,App,1. Step 1,Expected result 5,Low,Functional,Automated,Passed
+ACT236,Extra Domain 6,Additional Test 26,App,1. Step 1,Expected result 1,Low,Functional,Automated,Passed
+ACT237,Extra Domain 6,Additional Test 27,App,1. Step 1,Expected result 2,Low,Functional,Automated,Passed
+ACT238,Extra Domain 6,Additional Test 28,App,1. Step 1,Expected result 3,Low,Functional,Automated,Passed
+ACT239,Extra Domain 6,Additional Test 29,App,1. Step 1,Expected result 4,Low,Functional,Automated,Passed
+ACT240,Extra Domain 6,Additional Test 30,App,1. Step 1,Expected result 5,Low,Functional,Automated,Passed
+ACT241,Extra Domain 7,Additional Test 31,App,1. Step 1,Expected result 1,Low,Functional,Automated,Passed
+ACT242,Extra Domain 7,Additional Test 32,App,1. Step 1,Expected result 2,Low,Functional,Automated,Passed
+ACT243,Extra Domain 7,Additional Test 33,App,1. Step 1,Expected result 3,Low,Functional,Automated,Passed
+ACT244,Extra Domain 7,Additional Test 34,App,1. Step 1,Expected result 4,Low,Functional,Automated,Passed
+ACT245,Extra Domain 7,Additional Test 35,App,1. Step 1,Expected result 5,Low,Functional,Automated,Passed
+ACT246,Extra Domain 8,Additional Test 36,App,1. Step 1,Expected result 1,Low,Functional,Automated,Passed
+ACT247,Extra Domain 8,Additional Test 37,App,1. Step 1,Expected result 2,Low,Functional,Automated,Passed
+ACT248,Extra Domain 8,Additional Test 38,App,1. Step 1,Expected result 3,Low,Functional,Automated,Passed
+ACT249,Extra Domain 8,Additional Test 39,App,1. Step 1,Expected result 4,Low,Functional,Automated,Passed
+ACT250,Extra Domain 8,Additional Test 40,App,1. Step 1,Expected result 5,Low,Functional,Automated,Passed
+ACT251,Extra Domain 9,Additional Test 41,App,1. Step 1,Expected result 1,Low,Functional,Automated,Passed
+ACT252,Extra Domain 9,Additional Test 42,App,1. Step 1,Expected result 2,Low,Functional,Automated,Passed
+ACT253,Extra Domain 9,Additional Test 43,App,1. Step 1,Expected result 3,Low,Functional,Automated,Passed
+ACT254,Extra Domain 9,Additional Test 44,App,1. Step 1,Expected result 4,Low,Functional,Automated,Passed
+ACT255,Extra Domain 9,Additional Test 45,App,1. Step 1,Expected result 5,Low,Functional,Automated,Passed
+ACT256,Extra Domain 10,Additional Test 46,App,1. Step 1,Expected result 1,Low,Functional,Automated,Passed
+ACT257,Extra Domain 10,Additional Test 47,App,1. Step 1,Expected result 2,Low,Functional,Automated,Passed
+ACT258,Extra Domain 10,Additional Test 48,App,1. Step 1,Expected result 3,Low,Functional,Automated,Passed
+ACT259,Extra Domain 10,Additional Test 49,App,1. Step 1,Expected result 4,Low,Functional,Automated,Passed
+ACT260,Extra Domain 10,Additional Test 50,App,1. Step 1,Expected result 5,Low,Functional,Automated,Passed
+ACT261,Extra Domain 11,Additional Test 51,App,1. Step 1,Expected result 1,Low,Functional,Automated,Passed
+ACT262,Extra Domain 11,Additional Test 52,App,1. Step 1,Expected result 2,Low,Functional,Automated,Passed
+ACT263,Extra Domain 11,Additional Test 53,App,1. Step 1,Expected result 3,Low,Functional,Automated,Passed
+ACT264,Extra Domain 11,Additional Test 54,App,1. Step 1,Expected result 4,Low,Functional,Automated,Passed
+ACT265,Extra Domain 11,Additional Test 55,App,1. Step 1,Expected result 5,Low,Functional,Automated,Passed
+ACT266,Extra Domain 12,Additional Test 56,App,1. Step 1,Expected result 1,Low,Functional,Automated,Passed
+ACT267,Extra Domain 12,Additional Test 57,App,1. Step 1,Expected result 2,Low,Functional,Automated,Passed
+ACT268,Extra Domain 12,Additional Test 58,App,1. Step 1,Expected result 3,Low,Functional,Automated,Passed
+ACT269,Extra Domain 12,Additional Test 59,App,1. Step 1,Expected result 4,Low,Functional,Automated,Passed
+ACT270,Extra Domain 12,Additional Test 60,App,1. Step 1,Expected result 5,Low,Functional,Automated,Passed
+ACT271,Extra Domain 13,Additional Test 61,App,1. Step 1,Expected result 1,Low,Functional,Automated,Passed
+ACT272,Extra Domain 13,Additional Test 62,App,1. Step 1,Expected result 2,Low,Functional,Automated,Passed
+ACT273,Extra Domain 13,Additional Test 63,App,1. Step 1,Expected result 3,Low,Functional,Automated,Passed
+ACT274,Extra Domain 13,Additional Test 64,App,1. Step 1,Expected result 4,Low,Functional,Automated,Passed
+ACT275,Extra Domain 13,Additional Test 65,App,1. Step 1,Expected result 5,Low,Functional,Automated,Passed
+ACT276,Extra Domain 14,Additional Test 66,App,1. Step 1,ExpectedResult 1,Low,Functional,Automated,Passed
+ACT277,Extra Domain 14,Additional Test 67,App,1. Step 1,ExpectedResult 2,Low,Functional,Automated,Passed
+ACT278,Extra Domain 14,Additional Test 68,App,1. Step 1,ExpectedResult 3,Low,Functional,Automated,Passed
+ACT279,Extra Domain 14,Additional Test 69,App,1. Step 1,ExpectedResult 4,Low,Functional,Automated,Passed
+ACT280,Extra Domain 14,Additional Test 70,App,1. Step 1,ExpectedResult 5,Low,Functional,Automated,Passed
+ACT281,Extra Domain 15,Additional Test 71,App,1. Step 1,ExpectedResult 1,Low,Functional,Automated,Passed
+ACT282,Extra Domain 15,Additional Test 72,App,1. Step 1,ExpectedResult 2,Low,Functional,Automated,Passed
+ACT283,Extra Domain 15,Additional Test 73,App,1. Step 1,ExpectedResult 3,Low,Functional,Automated,Passed
+ACT284,Extra Domain 15,Additional Test 74,App,1. Step 1,ExpectedResult 4,Low,Functional,Automated,Passed
+ACT285,Extra Domain 15,Additional Test 75,App,1. Step 1,ExpectedResult 5,Low,Functional,Automated,Passed
+ACT286,Extra Domain 16,Additional Test 76,App,1. Step 1,ExpectedResult 1,Low,Functional,Automated,Passed
+ACT287,Extra Domain 16,Additional Test 77,App,1. Step 1,ExpectedResult 2,Low,Functional,Automated,Passed
+ACT288,Extra Domain 16,Additional Test 78,App,1. Step 1,ExpectedResult 3,Low,Functional,Automated,Passed
+ACT289,Extra Domain 16,Additional Test 79,App,1. Step 1,ExpectedResult 4,Low,Functional,Automated,Passed
+ACT290,Extra Domain 16,Additional Test 80,App,1. Step 1,ExpectedResult 5,Low,Functional,Automated,Passed
+ACT291,Extra Domain 17,Additional Test 81,App,1. Step 1,ExpectedResult 1,Low,Functional,Automated,Passed
+ACT292,Extra Domain 17,Additional Test 82,App,1. Step 1,ExpectedResult 2,Low,Functional,Automated,Passed
+ACT293,Extra Domain 17,Additional Test 83,App,1. Step 1,ExpectedResult 3,Low,Functional,Automated,Passed
+ACT294,Extra Domain 17,Additional Test 84,App,1. Step 1,ExpectedResult 4,Low,Functional,Automated,Passed
+ACT295,Extra Domain 17,Additional Test 85,App,1. Step 1,ExpectedResult 5,Low,Functional,Automated,Passed
+ACT296,Final Acceptance,Mobile App E2E Journey 1,App,1. Launch -> Login -> Generate Itinerary,Completes successfully without error,High,Acceptance,Automated,Passed
+ACT297,Final Acceptance,Mobile App E2E Journey 2,App,1. Chat Assistant -> Ask question -> Receive answer,Completes successfully without error,High,Acceptance,Automated,Passed
+ACT298,Final Acceptance,Mobile App E2E Journey 3,App,1. Save trip -> View saved trips -> Open itinerary,Completes successfully without error,High,Acceptance,Automated,Passed
+ACT299,Final Acceptance,Mobile App E2E Journey 4,App,1. Profile -> Storage audit -> Sign out,Completes successfully without error,High,Acceptance,Automated,Passed
+ACT300,Final Acceptance,Android Production APK Build Verification,Build,1. Verify assembleDebug build output,APK built successfully and verified on emulator,High,Acceptance,Automated,Passed

@@ -1,0 +1,19 @@
+{
+    "logs": [
+        {
+            "outputFile": "com.travelapp.ai.app-mergeDebugResources-53:/values-port/values-port.xml",
+            "map": [
+                {
+                    "source": "C:\\Users\\D.MANJUNATH REDDY\\.gradle\\caches\\transforms-3\\b0c77468392ec7fa3a4f1fb209a254d8\\transformed\\appcompat-1.6.1\\res\\values-port\\values-port.xml",
+                    "from": {
+                        "startLines": "2",
+                        "startColumns": "4",
+                        "startOffsets": "55",
+                        "endColumns": "55",
+                        "endOffsets": "106"
+                    }
+                }
+            ]
+        }
+    ]
+}

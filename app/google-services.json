@@ -1,0 +1,39 @@
+{
+  "project_info": {
+    "project_number": "1097036470331",
+    "project_id": "travelplannerapp-494403",
+    "storage_bucket": "travelplannerapp-494403.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:1097036470331:android:766f9d95e1c4f4f950641e",
+        "android_client_info": {
+          "package_name": "com.travelapp.ai"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "1097036470331-f0cu5sfatt7vhoq8ueoudu38kukqtv46.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyBwxliJJQarwhD94IJLDIKNr0kn8Uy13is"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "1097036470331-ek7c15ajr816kha6k3mbv9ctfri99ipb.apps.googleusercontent.com",
+              "client_type": 3
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
