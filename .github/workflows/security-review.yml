@@ -1,0 +1,113 @@
+name: Backend Security Review & DevSecOps
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+  workflow_dispatch:
+    inputs:
+      dast_target_url:
+        description: "Optional live API base URL for non-destructive DAST checks"
+        required: false
+        default: ""
+
+permissions:
+  contents: read
+  security-events: write
+
+jobs:
+  security-review:
+    name: SAST, Dependency & API Security Scan
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Detect backend technology stack
+        id: detect
+        run: bash scripts/security/detect-backend.sh
+
+      - name: Setup Node.js & Python
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install report generator dependencies
+        run: python -m pip install --quiet openpyxl
+
+      - name: Run Semgrep SAST Scan
+        uses: returntocorp/semgrep-action@v1
+        continue-on-error: true
+        with:
+          config: >-
+            p/owasp-top-ten
+            p/nodejs
+            p/typescript
+
+      - name: Run Gitleaks Secret Scan
+        uses: gitleaks/gitleaks-action@v2
+        continue-on-error: true
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Run Trivy Filesystem & Dependency Scan
+        uses: aquasecurity/trivy-action@0.28.0
+        continue-on-error: true
+        with:
+          scan-type: "fs"
+          scan-ref: "."
+          severity: "CRITICAL,HIGH,MEDIUM"
+          format: "table"
+
+      - name: Run Stack-Specific Dependency Audit & Critical Gate
+        id: audit
+        run: |
+          CRITICAL_COUNT=0
+          if [[ "${{ steps.detect.outputs.stack }}" == nodejs* ]] || [[ "${{ steps.detect.outputs.stack }}" == "nestjs" ]]; then
+            pushd "${{ steps.detect.outputs.backend_dir }}" >/dev/null
+            npm audit --omit=dev --json > npm-audit.json || true
+            CRITICAL_COUNT=$(node -e "const d=JSON.parse(require('fs').readFileSync('npm-audit.json','utf8')); console.log((d.metadata&&d.metadata.vulnerabilities&&d.metadata.vulnerabilities.critical)||0);")
+            popd >/dev/null
+          fi
+          echo "critical_count=$CRITICAL_COUNT" >> "$GITHUB_OUTPUT"
+
+      - name: Run Non-Destructive DAST Checks (if target URL provided)
+        if: ${{ inputs.dast_target_url != '' }}
+        env:
+          DAST_TARGET_URL: ${{ inputs.dast_target_url }}
+        run: node scripts/security/dast-check.mjs
+
+      - name: Generate Security Reports (Markdown & Excel)
+        run: python scripts/security/generate-security-reports.py "Vulnerability Test Results"
+
+      - name: Upload Security Assessment Artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: security-review-reports
+          path: Vulnerability Test Results/
+
+      - name: Publish GitHub Action Summary
+        run: |
+          {
+            echo "## Security Review Summary"
+            echo "- **Detected Stack:** \`${{ steps.detect.outputs.stack }}\`"
+            echo "- **Backend Directory:** \`${{ steps.detect.outputs.backend_dir }}\`"
+            echo "- **Critical Dependency Vulnerabilities:** ${{ steps.audit.outputs.critical_count }}"
+            echo ""
+            cat "Vulnerability Test Results/executive-summary.md"
+          } >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Fail only on Critical Vulnerabilities
+        if: ${{ steps.audit.outputs.critical_count > 0 }}
+        run: |
+          echo "::error::Critical vulnerabilities detected (${{ steps.audit.outputs.critical_count }}). Failing pipeline."
+          exit 1
